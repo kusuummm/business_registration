@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="48" viewBox="0 0 196 48" fill="none">
+  <rect x="0.75" y="0.75" width="194.5" height="46.5" rx="11" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="10" y="10" width="28" height="28" rx="7" fill="#FFF7ED" stroke="#FED7AA"/>
+  <path d="M17 21H31M19 21V28M24 21V28M29 21V28M16 29H32M17 19L24 15L31 19" stroke="#C2410C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="46" y="22" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800">ICICI Bank Desk</text>
+  <text x="46" y="35" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600">Current Account Assistance</text>
+</svg>

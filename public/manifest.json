@@ -1,0 +1,26 @@
+{
+  "name": "CorporateFilings — Company Incorporation & Compliance",
+  "short_name": "CorporateFilings",
+  "description": "Online company incorporation (Private Limited, LLP, OPC), GST, Trademark, and annual ROC compliance filings assisted by practicing Company Secretaries and Chartered Accountants.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F2744",
+  "theme_color": "#0F2744",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

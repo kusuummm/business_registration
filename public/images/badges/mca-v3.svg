@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="48" viewBox="0 0 196 48" fill="none">
+  <rect x="0.75" y="0.75" width="194.5" height="46.5" rx="11" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="10" y="10" width="28" height="28" rx="7" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <path d="M18 28V18L24 15L30 18V28" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 28V22H27V28" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="46" y="22" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800">MCA V3 SPICe+</text>
+  <text x="46" y="35" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600">e-Filing Workflow Ready</text>
+</svg>

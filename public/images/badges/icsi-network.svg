@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="48" viewBox="0 0 196 48" fill="none">
+  <rect x="0.75" y="0.75" width="194.5" height="46.5" rx="11" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="10" y="10" width="28" height="28" rx="7" fill="#F5F3FF" stroke="#DDD6FE"/>
+  <circle cx="24" cy="20" r="3.5" stroke="#6D28D9" stroke-width="1.7"/>
+  <path d="M18 30C18 27.2 20.7 25.5 24 25.5C27.3 25.5 30 27.2 30 30" stroke="#6D28D9" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="46" y="22" fill="#0F172A" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800">CS / CA Network</text>
+  <text x="46" y="35" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600">Practicing Professionals</text>
+</svg>
