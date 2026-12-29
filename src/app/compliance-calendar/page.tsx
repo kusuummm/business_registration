@@ -3,21 +3,12 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
-import { 
-  Calendar, 
-  CalendarCheck, 
-  Clock, 
-  AlertTriangle, 
-  CheckCircle2, 
-  ChevronRight, 
-  ArrowRight, 
-  Filter, 
-  Sparkles, 
-  ShieldAlert, 
-  Download,
-  Building2,
-  Receipt,
-  Calculator
+import {
+  Clock,
+  AlertTriangle,
+  ChevronRight,
+  Sparkles,
+  ShieldAlert
 } from 'lucide-react';
 
 interface StatutoryEvent {

@@ -24,7 +24,6 @@ import {
   GST_RATE 
 } from '@/data/pricingData';
 import { INITIAL_SERVICES } from '@/data/servicesData';
-import { ShieldCheck } from 'lucide-react';
 
 const INITIAL_AUTH: CustomerAuth = {
   mobile: '',
@@ -106,7 +105,8 @@ export default function RegisterPage() {
 
   // Read URL query parameter for chosen package or specific service (from homepage click)
   React.useEffect(() => {
-    if (typeof window !== 'undefined') {
+    if (typeof window === 'undefined') return;
+    const timer = window.setTimeout(() => {
       const params = new URLSearchParams(window.location.search);
       const serviceParam = params.get('service');
       const pkg = params.get('package');
@@ -172,7 +172,8 @@ export default function RegisterPage() {
       } else {
         setSelectedPackageTitle('Starter Pack (₹2,499)');
       }
-    }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const advanceToStep = (step: number) => {

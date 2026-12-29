@@ -15,11 +15,13 @@ export default function ErrorPage({ error, reset }: ErrorProps) {
 
   useEffect(() => {
     // Generate safe anonymized incident reference without revealing any error trace
-    const randomSuffix = Math.random().toString(36).substring(2, 8).toUpperCase();
-    setIncidentId(`BF-SYS-${randomSuffix}`);
-    setTimestamp(new Date().toUTCString());
-    
     console.error('System safeguard captured an unexpected error.');
+    const timer = window.setTimeout(() => {
+      const randomSuffix = Math.random().toString(36).substring(2, 8).toUpperCase();
+      setIncidentId(`BF-SYS-${randomSuffix}`);
+      setTimestamp(new Date().toUTCString());
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [error]);
 
   return (

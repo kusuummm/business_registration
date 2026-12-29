@@ -1,16 +1,13 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { 
-  MapPin, 
-  FileText, 
-  AlertTriangle, 
-  CheckCircle2, 
-  UploadCloud, 
-  Download, 
-  ArrowRight, 
+import {
+  AlertTriangle,
+  CheckCircle2,
+  UploadCloud,
+  Download,
+  ArrowRight,
   ArrowLeft,
-  Calendar,
   Building,
   ShieldCheck
 } from 'lucide-react';
@@ -51,7 +48,10 @@ export default function Step5OfficeDocs({
 
   // Update today timestamp safely on client mount
   React.useEffect(() => {
-    setTodayTime(Date.now());
+    const timer = window.setTimeout(() => {
+      setTodayTime(Date.now());
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // 60-Day Bill Freshness Engine

@@ -2,38 +2,20 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import Header from '@/components/Header';
 import McaToolsSuite from '@/components/McaToolsSuite';
-import { 
-  Building2, 
-  Search, 
-  ShieldCheck, 
-  CheckCircle2, 
-  ArrowRight, 
-  PhoneCall, 
-  Clock, 
-  FileText, 
-  Lock, 
-  Award, 
-  Zap, 
-  ChevronRight, 
-  HelpCircle, 
-  X, 
-  Sparkles, 
-  Users, 
-  Receipt, 
-  KeyRound, 
-  ShieldAlert, 
-  Calculator, 
-  CalendarCheck, 
-  FileCheck2, 
-  HeartHandshake, 
-  Check,
-  MapPin,
-  MessageCircle,
-  TrendingUp,
-  FileBadge
+import {
+  Search,
+  ShieldCheck,
+  CheckCircle2,
+  Clock,
+  Award,
+  Zap,
+  ChevronRight,
+  Calculator,
+  Check
 } from 'lucide-react';
 import { SERVICE_CATEGORIES, INITIAL_SERVICES, ServiceItem } from '@/data/servicesData';
 import { STATE_STAMP_DUTY } from '@/data/pricingData';
@@ -62,22 +44,6 @@ export default function HomePage() {
   const [heroFormSubmitted, setHeroFormSubmitted] = useState(false);
   const [heroFormSubmitting, setHeroFormSubmitting] = useState(false);
   const [heroFormError, setHeroFormError] = useState('');
-
-  // Category Icon Resolver
-  const getCategoryIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'Building2': return <Building2 className="w-5 h-5 text-slate-800" />;
-      case 'Users': return <Users className="w-5 h-5 text-slate-800" />;
-      case 'HeartHandshake': return <HeartHandshake className="w-5 h-5 text-slate-800" />;
-      case 'Receipt': return <Receipt className="w-5 h-5 text-slate-800" />;
-      case 'KeyRound': return <KeyRound className="w-5 h-5 text-slate-800" />;
-      case 'ShieldAlert': return <ShieldAlert className="w-5 h-5 text-slate-800" />;
-      case 'Calculator': return <Calculator className="w-5 h-5 text-slate-800" />;
-      case 'CalendarCheck': return <CalendarCheck className="w-5 h-5 text-slate-800" />;
-      case 'FileCheck2': return <FileCheck2 className="w-5 h-5 text-slate-800" />;
-      default: return <Building2 className="w-5 h-5 text-slate-800" />;
-    }
-  };
 
   // Categories that actually exist in the current service list
   const availableCategories = useMemo(() => {
@@ -425,39 +391,44 @@ export default function HomePage() {
             </span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            <img
+            <Image
               src="/images/badges/mca-v3.svg"
               alt="MCA V3 SPICe+ e-Filing Workflow Compatible"
               width={196}
               height={48}
+              unoptimized
               className="w-full h-12 object-contain rounded-xl shadow-2xs"
             />
-            <img
+            <Image
               src="/images/badges/uidai-masking.svg"
               alt="UIDAI Client-Side Aadhaar Masking Privacy"
               width={196}
               height={48}
+              unoptimized
               className="w-full h-12 object-contain rounded-xl shadow-2xs"
             />
-            <img
+            <Image
               src="/images/badges/razorpay-secured.svg"
               alt="Razorpay Encrypted Payment Gateway"
               width={196}
               height={48}
+              unoptimized
               className="w-full h-12 object-contain rounded-xl shadow-2xs"
             />
-            <img
+            <Image
               src="/images/badges/icici-banking.svg"
               alt="ICICI Bank Current Account Assistance Desk"
               width={196}
               height={48}
+              unoptimized
               className="w-full h-12 object-contain rounded-xl shadow-2xs"
             />
-            <img
+            <Image
               src="/images/badges/icsi-network.svg"
               alt="Practicing Company Secretary and Chartered Accountant Network"
               width={196}
               height={48}
+              unoptimized
               className="w-full h-12 object-contain rounded-xl shadow-2xs col-span-2 sm:col-span-1"
             />
           </div>
@@ -967,11 +938,12 @@ export default function HomePage() {
             {/* Col 1: Brand & Mission */}
             <div className="space-y-3 md:col-span-2">
               <Link href="/" aria-label="CorporateFilings Home" className="flex items-center group cursor-pointer w-fit min-w-[140px] h-9">
-                <img
+                <Image
                   src="/images/brand-logo-light.svg"
                   alt="CorporateFilings"
                   width={188}
                   height={36}
+                  unoptimized
                   className="h-9 w-auto object-contain"
                 />
               </Link>

@@ -1,9 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import Header from '@/components/Header';
-import { Scale, FileText, CheckCircle2, AlertTriangle, ShieldCheck } from 'lucide-react';
 
 export default function TermsOfServicePage() {
   return (

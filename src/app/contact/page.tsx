@@ -1,20 +1,15 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import Header from '@/components/Header';
-import { 
-  Phone, 
-  MessageCircle, 
-  Mail, 
-  MapPin, 
-  Clock, 
-  ShieldCheck, 
-  CheckCircle2, 
-  ArrowRight,
-  Sparkles,
-  Building2,
-  FileText
+import {
+  Phone,
+  MessageCircle,
+  Mail,
+  Clock,
+  ShieldCheck,
+  CheckCircle2,
+  Sparkles
 } from 'lucide-react';
 
 export default function ContactPage() {

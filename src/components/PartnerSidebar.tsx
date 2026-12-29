@@ -1,23 +1,19 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { 
-  Briefcase, 
-  FileText, 
-  Calendar, 
-  KeyRound, 
-  Wallet, 
-  Share2, 
-  Globe, 
-  Building2, 
-  ShieldCheck, 
-  PanelLeftClose, 
-  PanelLeftOpen, 
-  EyeOff, 
-  ExternalLink,
-  Award,
-  Sparkles
+import {
+  Briefcase,
+  FileText,
+  Calendar,
+  KeyRound,
+  Wallet,
+  Share2,
+  Globe,
+  PanelLeftClose,
+  PanelLeftOpen,
+  EyeOff,
+  ExternalLink
 } from 'lucide-react';
 
 export type PartnerTab = 'workbench' | 'drafting' | 'calendar' | 'dsc' | 'wallet' | 'referral';
@@ -40,16 +36,19 @@ export default function PartnerSidebar({
 
   // Load persisted preference on mount
   useEffect(() => {
-    try {
-      const savedCollapsed = localStorage.getItem('app_partner_sidebar_collapsed');
-      if (savedCollapsed === 'true') {
-        setIsCollapsed(true);
-      }
-      const savedHidden = localStorage.getItem('app_partner_sidebar_hidden');
-      if (savedHidden === 'true') {
-        setIsCompletelyHidden(true);
-      }
-    } catch {}
+    const timer = window.setTimeout(() => {
+      try {
+        const savedCollapsed = localStorage.getItem('app_partner_sidebar_collapsed');
+        if (savedCollapsed === 'true') {
+          setIsCollapsed(true);
+        }
+        const savedHidden = localStorage.getItem('app_partner_sidebar_hidden');
+        if (savedHidden === 'true') {
+          setIsCompletelyHidden(true);
+        }
+      } catch {}
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // Persist states
@@ -63,6 +62,15 @@ export default function PartnerSidebar({
     try {
       localStorage.setItem('app_partner_sidebar_hidden', String(isCompletelyHidden));
     } catch {}
+  }, [isCompletelyHidden]);
+
+  const toggleSidebar = useCallback(() => {
+    if (isCompletelyHidden) {
+      setIsCompletelyHidden(false);
+      setIsCollapsed(false);
+      return;
+    }
+    setIsCollapsed((prev) => !prev);
   }, [isCompletelyHidden]);
 
   // Keyboard shortcut listener: Ctrl+B or Cmd+B to toggle sidebar instantly
@@ -84,16 +92,7 @@ export default function PartnerSidebar({
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('bf_toggle_partner_sidebar', handleExternalToggle);
     };
-  }, [isCollapsed, isCompletelyHidden]);
-
-  const toggleSidebar = () => {
-    if (isCompletelyHidden) {
-      setIsCompletelyHidden(false);
-      setIsCollapsed(false);
-      return;
-    }
-    setIsCollapsed((prev) => !prev);
-  };
+  }, [toggleSidebar]);
 
   const handleHideCompletely = () => {
     setIsCompletelyHidden(true);

@@ -2,21 +2,18 @@ import React from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import { notFound } from 'next/navigation';
-import { 
-  Building2, 
-  CheckCircle2, 
-  XCircle, 
-  FileText, 
-  Clock, 
-  ShieldCheck, 
-  ArrowRight, 
-  HelpCircle, 
-  Download,
+import {
+  CheckCircle2,
+  XCircle,
+  FileText,
+  Clock,
+  ShieldCheck,
+  ArrowRight,
+  HelpCircle,
   PhoneCall,
-  CalendarCheck,
   ChevronRight
 } from 'lucide-react';
-import { INITIAL_SERVICES, ServiceItem } from '@/data/servicesData';
+import { INITIAL_SERVICES } from '@/data/servicesData';
 
 interface ServicePageProps {
   params: Promise<{

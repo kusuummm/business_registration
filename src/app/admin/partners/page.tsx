@@ -4,20 +4,12 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import AdminNavbar from '@/components/AdminNavbar';
 import AdminSidebar from '@/components/AdminSidebar';
-import { 
-  Users, 
-  ArrowLeft, 
-  ShieldCheck, 
-  Award, 
-  CheckCircle2, 
-  Briefcase, 
-  Building2, 
-  Search, 
-  Phone, 
-  Mail, 
-  ExternalLink,
-  MapPin,
-  CheckCircle
+import {
+  Users,
+  ShieldCheck,
+  CheckCircle2,
+  Search,
+  MapPin
 } from 'lucide-react';
 import { PARTNERS_DATA, Partner } from '@/data/partnersData';
 
@@ -25,16 +17,31 @@ export default function AdminPartnersPage() {
   const [partners, setPartners] = useState<Partner[]>(PARTNERS_DATA);
   const [search, setSearch] = useState('');
   const [selectedState, setSelectedState] = useState('All');
-  const [notification, setNotification] = useState('');
 
   useEffect(() => {
     fetch('/api/partners')
       .then((res) => res.json())
       .then((json) => {
         if (json.success && Array.isArray(json.data?.partners)) {
-          const mapped: Partner[] = json.data.partners.map((p: any, idx: number) => ({
+          interface ApiPartnerRecord {
+            id?: string;
+            name?: string;
+            title?: string;
+            type?: string;
+            copNumber?: string;
+            councilNumber?: string;
+            experienceYears?: number;
+            specialization?: string;
+            state?: string;
+            completedOrdersCount?: number;
+            verified?: boolean;
+            activeOrdersCount?: number;
+            email?: string;
+            phone?: string;
+          }
+          const mapped: Partner[] = json.data.partners.map((p: ApiPartnerRecord, idx: number) => ({
             id: p.id || `PARTNER-${idx + 1}`,
-            name: p.name,
+            name: p.name || `Partner ${idx + 1}`,
             title: p.title || (p.type === 'CA' ? 'Fellow Chartered Accountant' : 'Fellow Company Secretary'),
             councilNumber: p.copNumber || p.councilNumber || 'ICSI/ICAI Verified',
             experienceYears: p.experienceYears || 7 + idx * 2,

@@ -1,19 +1,16 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  CreditCard, 
-  ShieldCheck, 
-  Lock, 
-  CheckCircle2, 
-  ArrowLeft, 
-  QrCode, 
-  Building, 
-  Smartphone, 
-  FileCheck, 
-  Clock,
-  Sparkles,
-  AlertCircle
+import {
+  CreditCard,
+  ShieldCheck,
+  Lock,
+  CheckCircle2,
+  ArrowLeft,
+  QrCode,
+  Building,
+  FileCheck,
+  Sparkles
 } from 'lucide-react';
 import { 
   CustomerAuth, 

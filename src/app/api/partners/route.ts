@@ -10,7 +10,7 @@ export async function GET(request: Request) {
     const partners = getAllPartners();
     const payouts = getAllPayouts();
     return NextResponse.json({ success: true, data: { partners, payouts }, partners, payouts });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false, error: 'Failed to fetch partner data' }, { status: 500 });
   }
 }
@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ success: false, error: 'Invalid partner action' }, { status: 400 });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false, error: 'Failed to process partner request' }, { status: 500 });
   }
 }

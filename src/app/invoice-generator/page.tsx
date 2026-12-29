@@ -2,18 +2,11 @@
 
 import React, { useState, useMemo } from 'react';
 import Header from '@/components/Header';
-import { 
-  Receipt, 
-  Plus, 
-  Trash2, 
-  Printer, 
-  Copy, 
-  Check, 
-  Building2, 
-  FileCheck2, 
-  CheckCircle2, 
-  Sparkles,
-  Info
+import {
+  Plus,
+  Trash2,
+  Printer,
+  Sparkles
 } from 'lucide-react';
 import { GST_STATE_CODES } from '@/data/gstinData';
 
@@ -27,27 +20,27 @@ interface InvoiceItem {
 }
 
 export default function InvoiceGeneratorPage() {
-  const [invoiceNumber, setInvoiceNumber] = useState('INV-2026-0042');
-  const [invoiceDate, setInvoiceDate] = useState('2026-11-01');
-  const [dueDate, setDueDate] = useState('2026-11-15');
+  const [invoiceNumber] = useState('INV-2026-0042');
+  const [invoiceDate] = useState('2026-11-01');
+  const [dueDate] = useState('2026-11-15');
 
   // Seller Details
-  const [sellerName, setSellerName] = useState('Apex Corporate Cloud Private Limited');
-  const [sellerGstin, setSellerGstin] = useState('27AAACR1234M1Z5');
+  const [sellerName] = useState('Apex Corporate Cloud Private Limited');
+  const [sellerGstin] = useState('27AAACR1234M1Z5');
   const [sellerStateCode, setSellerStateCode] = useState('27');
-  const [sellerAddress, setSellerAddress] = useState('Level 4, Nariman Point, Mumbai, Maharashtra 400021');
+  const [sellerAddress] = useState('Level 4, Nariman Point, Mumbai, Maharashtra 400021');
 
   // Buyer Details
-  const [buyerName, setBuyerName] = useState('TechVentures Digital LLP');
-  const [buyerGstin, setBuyerGstin] = useState('29AABCF9876K1Z2');
+  const [buyerName] = useState('TechVentures Digital LLP');
+  const [buyerGstin] = useState('29AABCF9876K1Z2');
   const [buyerStateCode, setBuyerStateCode] = useState('29');
-  const [buyerAddress, setBuyerAddress] = useState('Indiranagar 100ft Road, Bengaluru, Karnataka 560038');
+  const [buyerAddress] = useState('Indiranagar 100ft Road, Bengaluru, Karnataka 560038');
 
   // Bank Details
-  const [bankName, setBankName] = useState('ICICI Bank Limited');
-  const [bankAccountNo, setBankAccountNo] = useState('001105029384');
-  const [bankIfsc, setBankIfsc] = useState('ICIC0000011');
-  const [upiId, setUpiId] = useState('corporatecloud@icici');
+  const [bankName] = useState('ICICI Bank Limited');
+  const [bankAccountNo] = useState('001105029384');
+  const [bankIfsc] = useState('ICIC0000011');
+  const [upiId] = useState('corporatecloud@icici');
 
   // Items
   const [items, setItems] = useState<InvoiceItem[]>([
@@ -120,7 +113,7 @@ export default function InvoiceGeneratorPage() {
     setItems((prev) => prev.filter((it) => it.id !== id));
   };
 
-  const updateItem = (id: string, field: keyof InvoiceItem, val: any) => {
+  const updateItem = <K extends keyof InvoiceItem>(id: string, field: K, val: InvoiceItem[K]) => {
     setItems((prev) =>
       prev.map((it) => (it.id === id ? { ...it, [field]: val } : it))
     );

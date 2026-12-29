@@ -2,22 +2,15 @@
 
 import React, { useEffect, useState } from 'react';
 import confetti from 'canvas-confetti';
-import { 
-  CheckCircle2, 
-  Download, 
-  MessageCircle, 
-  Clock, 
-  ShieldCheck, 
-  FileText, 
-  Building2, 
-  Users, 
-  ArrowRight, 
+import {
+  CheckCircle2,
+  Download,
+  Clock,
+  Building2,
+  Users,
   RotateCcw,
-  Sparkles,
-  ExternalLink,
   RefreshCw,
   AlertTriangle,
-  Lock,
   FileCheck
 } from 'lucide-react';
 import { RegistrationOrder } from '@/types';
@@ -45,7 +38,7 @@ export default function Step7OrderSuccess({ order, onReset }: Step7Props) {
     if (isApproved) {
       try {
         confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-      } catch (e) {}
+      } catch {}
       return;
     }
 
@@ -60,10 +53,10 @@ export default function Step7OrderSuccess({ order, onReset }: Step7Props) {
           if (data.data.adminApproved || data.data.docVerificationStatus === 'Approved') {
             try {
               confetti({ particleCount: 120, spread: 80, origin: { y: 0.5 } });
-            } catch (e) {}
+            } catch {}
           }
         }
-      } catch (e) {
+      } catch {
         // quiet poll fail
       }
     }, 3500);
@@ -83,12 +76,12 @@ export default function Step7OrderSuccess({ order, onReset }: Step7Props) {
           setStatusMessage('Verified & Approved! Your registration is now officially confirmed.');
           try {
             confetti({ particleCount: 120, spread: 80, origin: { y: 0.5 } });
-          } catch (e) {}
+          } catch {}
         } else {
           setStatusMessage('Documents are still pending Admin review. Admin has been notified.');
         }
       }
-    } catch (e) {
+    } catch {
       setStatusMessage('Unable to sync live status right now. Please try again.');
     } finally {
       setIsCheckingStatus(false);

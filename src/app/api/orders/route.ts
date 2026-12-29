@@ -61,7 +61,7 @@ export async function GET(request: Request) {
 
     const safeOrders = orders.map(sanitizeOrderForResponse);
     return NextResponse.json({ success: true, data: safeOrders, orders: safeOrders, count: safeOrders.length });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false, error: 'Failed to fetch orders' }, { status: 500 });
   }
 }
@@ -111,7 +111,7 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ success: false, error: `Order #${id} not found` }, { status: 404 });
     }
 
-    let updates: Record<string, any> = { ...body };
+    let updates: Record<string, unknown> = { ...body };
 
     if (session.role === 'customer') {
       if (!isCustomerOrderOwner(existing, session)) {

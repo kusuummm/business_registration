@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { Calculator, ArrowRight, CheckCircle2, Sparkles, HelpCircle, ShieldCheck, TrendingUp } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export default function TaxRegimeCalculatorTab() {
   const [grossSalary, setGrossSalary] = useState(1200000); // 12 Lakhs

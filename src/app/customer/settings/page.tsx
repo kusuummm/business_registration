@@ -3,28 +3,25 @@
 import React, { useState, useEffect } from 'react';
 import CustomerNavbar from '@/components/CustomerNavbar';
 import CustomerSidebar from '@/components/CustomerSidebar';
-import { 
-  User, 
-  Palette, 
-  Bell, 
-  Lock, 
-  ShieldCheck, 
-  Check, 
-  Eye, 
-  EyeOff, 
-  Smartphone, 
-  Mail, 
-  Phone, 
-  Building2, 
-  Landmark, 
-  Key, 
-  Moon, 
-  Sun, 
-  Laptop, 
-  FileText, 
-  Download, 
-  AlertCircle, 
-  Save, 
+import {
+  User,
+  Palette,
+  Bell,
+  Lock,
+  ShieldCheck,
+  Check,
+  Smartphone,
+  Mail,
+  Phone,
+  Building2,
+  Landmark,
+  Key,
+  Moon,
+  Sun,
+  Laptop,
+  Download,
+  AlertCircle,
+  Save,
   Sparkles,
   ShieldAlert,
   Clock,
@@ -66,7 +63,7 @@ export default function CustomerSettingsPage() {
   const [darknessLevel, setDarknessLevel] = useState<number>(80);
   const [customHex, setCustomHex] = useState<string>('#1e3a8a');
   const [currentThemeConfig, setCurrentThemeConfig] = useState<CustomerThemeConfig>(DEFAULT_THEME);
-  const [compactDensity, setCompactDensity] = useState<boolean>(false);
+  const [, setCompactDensity] = useState<boolean>(false);
 
   // 3. Notification Preferences State
   const [notifications, setNotifications] = useState({
@@ -94,10 +91,24 @@ export default function CustomerSettingsPage() {
   const [resetNotes, setResetNotes] = useState('');
   const [directorConsent, setDirectorConsent] = useState(false);
   const [isSubmittingReset, setIsSubmittingReset] = useState(false);
-  const [passwordRequests, setPasswordRequests] = useState<any[]>([]);
+  interface PasswordResetRequest {
+    id?: string;
+    requestId?: string;
+    email?: string;
+    customerEmail?: string;
+    customerName?: string;
+    reason?: string;
+    urgency?: string;
+    notes?: string;
+    status?: string;
+    createdAt?: string;
+    resolvedAt?: string;
+    emailDispatched?: boolean;
+    emailDispatchStatus?: string;
+  }
+  const [passwordRequests, setPasswordRequests] = useState<PasswordResetRequest[]>([]);
   const [isLoadingRequests, setIsLoadingRequests] = useState(false);
   const [twoFactorAuth, setTwoFactorAuth] = useState(true);
-  const [passwordLastChanged, setPasswordLastChanged] = useState('October 14, 2026');
 
   const fetchPasswordRequests = () => {
     setIsLoadingRequests(true);
@@ -114,60 +125,65 @@ export default function CustomerSettingsPage() {
 
   // Load saved preferences on mount
   useEffect(() => {
-    try {
-      // User profile
-      const storedUser = localStorage.getItem('app_customer_user');
-      if (storedUser) {
-        const parsed = JSON.parse(storedUser);
-        setProfile((prev) => ({
-          ...prev,
-          name: parsed.name || prev.name,
-          email: parsed.email || prev.email,
-          mobile: parsed.mobile || prev.mobile,
-          companyName: parsed.companyName || prev.companyName,
-          designation: parsed.designation || prev.designation,
-          din: parsed.din || prev.din
-        }));
+    const initTimer = window.setTimeout(() => {
+      try {
+        // User profile
+        const storedUser = localStorage.getItem('app_customer_user');
+        if (storedUser) {
+          const parsed = JSON.parse(storedUser);
+          setProfile((prev) => ({
+            ...prev,
+            name: parsed.name || prev.name,
+            email: parsed.email || prev.email,
+            mobile: parsed.mobile || prev.mobile,
+            companyName: parsed.companyName || prev.companyName,
+            designation: parsed.designation || prev.designation,
+            din: parsed.din || prev.din
+          }));
+        }
+
+        // Theme & Background Color & Darkness Level
+        const storedTheme = localStorage.getItem('app_customer_theme');
+        const storedDarkness = localStorage.getItem('app_customer_darkness');
+        const customBg = localStorage.getItem('app_customer_bg_color');
+
+        const initialDarkness = storedDarkness !== null ? parseInt(storedDarkness, 10) : 80;
+        setDarknessLevel(initialDarkness);
+
+        if (storedTheme === 'custom' && customBg) {
+          setSelectedTheme('custom');
+          setCustomHex(customBg);
+          setCurrentThemeConfig(createCustomTheme(customBg, initialDarkness));
+        } else if (storedTheme) {
+          setSelectedTheme(storedTheme);
+          setCurrentThemeConfig(getPresetTheme(storedTheme, initialDarkness));
+        } else {
+          setSelectedTheme('navy');
+          setCurrentThemeConfig(getPresetTheme('navy', 80));
+        }
+
+        const storedDensity = localStorage.getItem('app_customer_density');
+        if (storedDensity) setCompactDensity(storedDensity === 'true');
+
+        // Notifications
+        const storedNotifs = localStorage.getItem('app_customer_notifications');
+        if (storedNotifs) setNotifications(JSON.parse(storedNotifs));
+
+        fetchPasswordRequests();
+      } catch (e) {
+        console.error('Failed to load settings:', e);
       }
-
-      // Theme & Background Color & Darkness Level
-      const storedTheme = localStorage.getItem('app_customer_theme');
-      const storedDarkness = localStorage.getItem('app_customer_darkness');
-      const customBg = localStorage.getItem('app_customer_bg_color');
-
-      const initialDarkness = storedDarkness !== null ? parseInt(storedDarkness, 10) : 80;
-      setDarknessLevel(initialDarkness);
-
-      if (storedTheme === 'custom' && customBg) {
-        setSelectedTheme('custom');
-        setCustomHex(customBg);
-        setCurrentThemeConfig(createCustomTheme(customBg, initialDarkness));
-      } else if (storedTheme) {
-        setSelectedTheme(storedTheme);
-        setCurrentThemeConfig(getPresetTheme(storedTheme, initialDarkness));
-      } else {
-        setSelectedTheme('navy');
-        setCurrentThemeConfig(getPresetTheme('navy', 80));
-      }
-
-      const storedDensity = localStorage.getItem('app_customer_density');
-      if (storedDensity) setCompactDensity(storedDensity === 'true');
-
-      // Notifications
-      const storedNotifs = localStorage.getItem('app_customer_notifications');
-      if (storedNotifs) setNotifications(JSON.parse(storedNotifs));
-
-      fetchPasswordRequests();
-    } catch (e) {
-      console.error('Failed to load settings:', e);
-    }
+    }, 0);
 
     // Dynamic live polling every 4 seconds to sync admin actions automatically
     const pollTimer = setInterval(() => {
       fetchPasswordRequests();
     }, 4000);
 
-    return () => clearInterval(pollTimer);
+    return () => {
+      window.clearTimeout(initTimer);
+      clearInterval(pollTimer);
+    };
   }, []);
 
   const showNotification = (msg: string) => {
@@ -1364,7 +1380,7 @@ export default function CustomerSettingsPage() {
                               <strong>Reason:</strong> {req.reason}
                             </p>
                             <div className="text-[11px] text-slate-500 flex items-center gap-3">
-                              <span>Requested on {new Date(req.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>
+                              <span>Requested on {new Date(req.createdAt || '').toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>
                               {req.emailDispatched && (
                                 <span className="text-emerald-600 font-bold flex items-center gap-1">
                                   <Mail className="w-3 h-3" /> Credentials sent to {req.customerEmail}

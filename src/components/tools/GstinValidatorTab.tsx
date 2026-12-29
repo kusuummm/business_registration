@@ -1,22 +1,15 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import Link from 'next/link';
-import { 
-  ShieldCheck, 
-  CheckCircle2, 
-  XCircle, 
-  AlertTriangle, 
-  Building2, 
-  UserCheck, 
-  Landmark, 
-  Copy, 
-  Check, 
-  ArrowRight,
-  Info,
-  CalendarCheck
+import {
+  CheckCircle2,
+  XCircle,
+  AlertTriangle,
+  Copy,
+  Check,
+  Info
 } from 'lucide-react';
-import { validateAndDecodeGSTIN, GST_STATE_CODES } from '@/data/gstinData';
+import { validateAndDecodeGSTIN } from '@/data/gstinData';
 
 export default function GstinValidatorTab() {
   const [activeSubTab, setActiveSubTab] = useState<'gstin' | 'din'>('gstin');

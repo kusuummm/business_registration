@@ -3,19 +3,12 @@
 import React from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
-import { 
-  ShieldCheck, 
-  Award, 
-  Building2, 
-  Users, 
-  CheckCircle2, 
-  Lock, 
-  Scale, 
-  Landmark, 
-  ArrowRight, 
-  PhoneCall,
+import {
+  Building2,
+  Users,
+  Lock,
+  Scale,
   MapPin,
-  FileCheck2,
   Sparkles
 } from 'lucide-react';
 

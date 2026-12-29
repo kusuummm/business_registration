@@ -11,8 +11,22 @@ import {
   X 
 } from 'lucide-react';
 
+interface CustomerTicket {
+  id: string;
+  subject: string;
+  category?: string;
+  status: string;
+  assignedTo?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  lastUpdate?: string;
+  message?: string;
+  reply?: string;
+  priority?: string;
+}
+
 export default function CustomerTicketsPage() {
-  const [ticketList, setTicketList] = useState<any[]>([]);
+  const [ticketList, setTicketList] = useState<CustomerTicket[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isTicketModalOpen, setIsTicketModalOpen] = useState(false);
   const [newTicket, setNewTicket] = useState({ subject: '', category: 'Incorporation Query', message: '' });
@@ -37,7 +51,10 @@ export default function CustomerTicketsPage() {
   };
 
   useEffect(() => {
-    fetchTickets();
+    const timer = window.setTimeout(() => {
+      fetchTickets();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const handleCreateTicket = async (e: React.FormEvent) => {

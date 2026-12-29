@@ -42,7 +42,7 @@ export async function GET(
     }
 
     return NextResponse.json({ success: false, error: 'Forbidden' }, { status: 403 });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false, error: 'Failed to fetch order' }, { status: 500 });
   }
 }
@@ -63,7 +63,7 @@ export async function PATCH(
       return NextResponse.json({ success: false, error: 'Order not found' }, { status: 404 });
     }
 
-    let updates: Record<string, any> = { ...body };
+    let updates: Record<string, unknown> = { ...body };
 
     if (session.role === 'customer') {
       if (!isCustomerOrderOwner(existing, session)) {
@@ -97,7 +97,7 @@ export async function PATCH(
     }
 
     return NextResponse.json({ success: true, data: updated });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false, error: 'Failed to update order' }, { status: 500 });
   }
 }

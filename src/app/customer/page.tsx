@@ -4,30 +4,64 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import CustomerNavbar from '@/components/CustomerNavbar';
 import CustomerSidebar from '@/components/CustomerSidebar';
-import { 
-  Building2, 
-  FileText, 
-  CheckCircle2, 
-  Clock, 
-  AlertTriangle, 
-  Download, 
-  Plus, 
-  Calendar, 
-  ShieldCheck, 
-  Award, 
-  Headphones, 
-  MessageCircle, 
-  Video, 
-  Send, 
-  Check, 
-  Sparkles, 
+import {
+  Building2,
+  FileText,
+  CheckCircle2,
+  Clock,
+  Download,
+  Plus,
+  Calendar,
+  ShieldCheck,
+  Award,
+  Headphones,
+  MessageCircle,
+  Video,
+  Send,
   X,
-  ExternalLink,
-  Phone
+  ExternalLink
 } from 'lucide-react';
 
+interface CustomerOrderRecord {
+  orderId?: string;
+  id?: string;
+  companyName?: string;
+  status?: string;
+  state?: string;
+  adminApproved?: boolean;
+  docVerificationStatus?: string;
+  certificateUploaded?: boolean;
+  certificateFileName?: string;
+  assignedPartner?: string;
+  assignedCs?: {
+    name?: string;
+    membershipNumber?: string;
+    email?: string;
+    phone?: string;
+  };
+  auth?: {
+    name?: string;
+    email?: string;
+    mobile?: string;
+  };
+  company?: {
+    primaryName?: string;
+    entityType?: string;
+    stateCode?: string;
+    authorizedCapital?: number;
+    directorCount?: number;
+  };
+  pricing?: {
+    totalAmount?: number;
+  };
+  directors?: Array<{
+    fullName?: string;
+    panNumber?: string;
+  }>;
+}
+
 export default function CustomerOrdersPage() {
-  const [ordersList, setOrdersList] = useState<any[]>([]);
+  const [ordersList, setOrdersList] = useState<CustomerOrderRecord[]>([]);
   const [selectedOrderIndex, setSelectedOrderIndex] = useState<number>(0);
   const [isLoadingOrders, setIsLoadingOrders] = useState(true);
   const [customerUser, setCustomerUser] = useState({ 
@@ -40,7 +74,6 @@ export default function CustomerOrdersPage() {
   // ==========================================
   // HIGH-TRUST FEATURE 1: WHATSAPP MILESTONES
   // ==========================================
-  const [whatsappEnabled, setWhatsappEnabled] = useState(true);
   const [isSendingPing, setIsSendingPing] = useState(false);
   const [whatsappFeed, setWhatsappFeed] = useState<Array<{ id: number; sender: string; time: string; text: string }>>([]);
 
@@ -66,7 +99,7 @@ export default function CustomerOrdersPage() {
           loggedMobile = parsed.mobile || '';
         }
       }
-    } catch (e) {}
+    } catch {}
 
     fetch('/api/orders')
       .then((res) => res.json())
@@ -76,7 +109,7 @@ export default function CustomerOrdersPage() {
           let relevantOrders = json.data;
           if (loggedEmail || loggedMobile) {
             const cleanMobile = (loggedMobile || '').replace(/\D/g, '').slice(-10);
-            relevantOrders = json.data.filter((o: any) => {
+            relevantOrders = json.data.filter((o: { auth?: { email?: string; mobile?: string } }) => {
               const orderEmail = (o.auth?.email || '').toLowerCase();
               const orderMobile = (o.auth?.mobile || '').replace(/\D/g, '').slice(-10);
               return (loggedEmail && orderEmail === loggedEmail.toLowerCase()) || (cleanMobile && orderMobile === cleanMobile);
@@ -186,7 +219,10 @@ export default function CustomerOrdersPage() {
   };
 
   useEffect(() => {
-    refreshCustomerData();
+    const timer = window.setTimeout(() => {
+      refreshCustomerData();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const handleDownloadDoc = (filename: string, title?: string) => {

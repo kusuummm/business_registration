@@ -389,18 +389,24 @@ export default function CustomerThemeWrapper({
   };
 
   useEffect(() => {
-    loadThemeFromStorage();
+    const timer = window.setTimeout(() => {
+      loadThemeFromStorage();
+    }, 0);
 
-    const handleThemeChange = (e: any) => {
-      if (e.detail?.themeConfig) {
-        setTheme(e.detail.themeConfig);
+    const handleThemeChange = (e: Event) => {
+      const customEvent = e as CustomEvent<{ themeConfig?: CustomerThemeConfig }>;
+      if (customEvent.detail?.themeConfig) {
+        setTheme(customEvent.detail.themeConfig);
       } else {
         loadThemeFromStorage();
       }
     };
 
     window.addEventListener('bf_customer_theme_change', handleThemeChange);
-    return () => window.removeEventListener('bf_customer_theme_change', handleThemeChange);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('bf_customer_theme_change', handleThemeChange);
+    };
   }, []);
 
   return (
@@ -409,15 +415,15 @@ export default function CustomerThemeWrapper({
       className="customer-portal-root min-h-screen transition-colors duration-200"
       data-is-dark={theme.isDark ? 'true' : 'false'}
       style={{
-        ['--cp-surface-bg' as any]: theme.surfaceBg,
-        ['--cp-page-bg' as any]: theme.pageBg,
-        ['--cp-secondary-bg' as any]: theme.secondaryBg,
-        ['--cp-border' as any]: theme.borderColor,
-        ['--cp-text-main' as any]: theme.textColor,
-        ['--cp-primary' as any]: theme.primary,
+        ['--cp-surface-bg' as string]: theme.surfaceBg,
+        ['--cp-page-bg' as string]: theme.pageBg,
+        ['--cp-secondary-bg' as string]: theme.secondaryBg,
+        ['--cp-border' as string]: theme.borderColor,
+        ['--cp-text-main' as string]: theme.textColor,
+        ['--cp-primary' as string]: theme.primary,
         backgroundColor: theme.pageBg,
         color: theme.textColor
-      }}
+      } as React.CSSProperties}
     >
       <style dangerouslySetInnerHTML={{ __html: `
         .customer-portal-root {

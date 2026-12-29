@@ -3,21 +3,12 @@
 import React, { useState } from 'react';
 import CustomerSidebar from '@/components/CustomerSidebar';
 import CustomerNavbar from '@/components/CustomerNavbar';
-import { 
-  Landmark, 
-  Building2, 
-  CheckCircle2, 
-  ArrowRight, 
-  Sparkles, 
-  CreditCard, 
-  ShieldCheck, 
-  Clock, 
-  ExternalLink,
-  Zap,
-  Globe,
-  FileCheck2,
-  Copy,
-  Check
+import {
+  CheckCircle2,
+  ArrowRight,
+  Sparkles,
+  Clock,
+  ExternalLink
 } from 'lucide-react';
 
 interface PartnerBank {
@@ -90,7 +81,6 @@ const PARTNER_BANKS: PartnerBank[] = [
 ];
 
 export default function CustomerBankingPage() {
-  const [selectedBank, setSelectedBank] = useState('icici');
   const [appliedStatus, setAppliedStatus] = useState<Record<string, boolean>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 

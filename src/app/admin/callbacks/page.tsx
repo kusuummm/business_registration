@@ -1,27 +1,33 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
 import AdminNavbar from '@/components/AdminNavbar';
 import AdminSidebar from '@/components/AdminSidebar';
-import { 
-  PhoneCall, 
-  ArrowLeft, 
-  ShieldCheck, 
-  CheckCircle2, 
-  Search, 
-  RefreshCw, 
-  Clock, 
+import {
+  PhoneCall,
+  Search,
+  Clock,
   Phone,
   MessageSquare,
-  CheckCircle,
-  ExternalLink,
-  Calendar,
-  Sparkles
+  CheckCircle
 } from 'lucide-react';
 
+interface AdminCallbackLead {
+  id: string;
+  name?: string;
+  mobile?: string;
+  phone?: string;
+  timeSlot?: string;
+  timestamp?: string;
+  service?: string;
+  city?: string;
+  notes?: string;
+  status: string;
+  createdAt?: string;
+}
+
 export default function AdminCallbacksPage() {
-  const [callbacks, setCallbacks] = useState<any[]>([]);
+  const [callbacks, setCallbacks] = useState<AdminCallbackLead[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
   const [isLoading, setIsLoading] = useState(false);
@@ -41,7 +47,10 @@ export default function AdminCallbacksPage() {
   };
 
   useEffect(() => {
-    fetchCallbacks();
+    const timer = window.setTimeout(() => {
+      fetchCallbacks();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const handleUpdateStatus = async (id: string, status: string) => {

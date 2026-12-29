@@ -1,30 +1,27 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
 import AdminNavbar from '@/components/AdminNavbar';
 import AdminSidebar from '@/components/AdminSidebar';
-import { 
-  DollarSign, 
-  TrendingUp, 
-  ArrowLeft, 
-  ShieldCheck, 
-  Download, 
-  RefreshCw, 
-  CheckCircle2, 
-  Plus, 
-  PieChart, 
-  Receipt, 
-  Search,
-  Sliders,
-  Landmark
+import {
+  CheckCircle2,
+  Search
 } from 'lucide-react';
 import { INITIAL_SERVICES, ServiceItem } from '@/data/servicesData';
 import { STATE_STAMP_DUTY } from '@/data/pricingData';
 
+interface RevenueOrderRecord {
+  orderId?: string;
+  amount?: number;
+  totalAmount?: number;
+  pricing?: { totalAmount?: number; baseFee?: number; gstAmount?: number };
+  status?: string;
+  createdAt?: string;
+}
+
 export default function AdminRevenuePage() {
   const [services, setServices] = useState<ServiceItem[]>(INITIAL_SERVICES);
-  const [orders, setOrders] = useState<any[]>([]);
+  const [orders, setOrders] = useState<RevenueOrderRecord[]>([]);
   const [editingService, setEditingService] = useState<ServiceItem | null>(null);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [searchState, setSearchState] = useState('');
@@ -162,7 +159,7 @@ export default function AdminRevenuePage() {
               <div className="p-4 border-b border-slate-200 flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-bold text-slate-900">Service Fee Engine & Statutory Breakdown</h3>
-                  <p className="text-xs text-slate-500 mt-0.5">Click "Configure Pricing" on any service to update client fees, GST rates, or MCA government fee levies.</p>
+                  <p className="text-xs text-slate-500 mt-0.5">Click &quot;Configure Pricing&quot; on any service to update client fees, GST rates, or MCA government fee levies.</p>
                 </div>
                 <span className="text-xs text-slate-500 font-medium">{services.length} Active Services</span>
               </div>

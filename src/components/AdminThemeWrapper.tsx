@@ -253,8 +253,10 @@ export default function AdminThemeWrapper({
 
   useEffect(() => {
     if (pathname === '/admin') {
-      setAuthChecked(true);
-      return;
+      const timer = window.setTimeout(() => {
+        setAuthChecked(true);
+      }, 0);
+      return () => window.clearTimeout(timer);
     }
     let active = true;
     fetch('/api/auth/session')
@@ -294,18 +296,24 @@ export default function AdminThemeWrapper({
   };
 
   useEffect(() => {
-    loadThemeFromStorage();
+    const timer = window.setTimeout(() => {
+      loadThemeFromStorage();
+    }, 0);
 
-    const handleThemeChange = (e: any) => {
-      if (e.detail?.themeConfig) {
-        setTheme(e.detail.themeConfig);
+    const handleThemeChange = (e: Event) => {
+      const customEvent = e as CustomEvent<{ themeConfig?: AdminThemeConfig }>;
+      if (customEvent.detail?.themeConfig) {
+        setTheme(customEvent.detail.themeConfig);
       } else {
         loadThemeFromStorage();
       }
     };
 
     window.addEventListener('bf_admin_theme_change', handleThemeChange);
-    return () => window.removeEventListener('bf_admin_theme_change', handleThemeChange);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('bf_admin_theme_change', handleThemeChange);
+    };
   }, []);
 
   return (
@@ -314,15 +322,15 @@ export default function AdminThemeWrapper({
       className="admin-portal-root min-h-screen transition-colors duration-200"
       data-is-dark={theme.isDark ? 'true' : 'false'}
       style={{
-        ['--ap-surface-bg' as any]: theme.surfaceBg,
-        ['--ap-page-bg' as any]: theme.pageBg,
-        ['--ap-secondary-bg' as any]: theme.secondaryBg,
-        ['--ap-border' as any]: theme.borderColor,
-        ['--ap-text-main' as any]: theme.textColor,
-        ['--ap-primary' as any]: theme.primary,
+        ['--ap-surface-bg' as string]: theme.surfaceBg,
+        ['--ap-page-bg' as string]: theme.pageBg,
+        ['--ap-secondary-bg' as string]: theme.secondaryBg,
+        ['--ap-border' as string]: theme.borderColor,
+        ['--ap-text-main' as string]: theme.textColor,
+        ['--ap-primary' as string]: theme.primary,
         backgroundColor: theme.pageBg,
         color: theme.textColor
-      }}
+      } as React.CSSProperties}
     >
       <style dangerouslySetInnerHTML={{ __html: `
         .admin-portal-root {

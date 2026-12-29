@@ -1,16 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  FileText, 
-  Sparkles, 
-  CheckCircle2, 
-  AlertTriangle, 
-  HelpCircle, 
-  ArrowRight, 
-  ArrowLeft,
-  Building,
-  Check
+import {
+  FileText,
+  Sparkles,
+  CheckCircle2,
+  AlertTriangle,
+  ArrowRight,
+  ArrowLeft
 } from 'lucide-react';
 import { CompanyDetails } from '@/types';
 

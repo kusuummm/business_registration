@@ -1,25 +1,19 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import Link from 'next/link';
 import Header from '@/components/Header';
-import { 
-  Building2, 
-  Radio, 
-  Landmark, 
-  Activity, 
-  Recycle, 
-  ShieldCheck, 
-  Calculator, 
-  ArrowRight, 
-  CheckCircle2, 
-  AlertCircle, 
-  Phone, 
-  Download, 
-  Sparkles, 
+import {
+  Radio,
+  Landmark,
+  Activity,
+  Recycle,
+  ShieldCheck,
+  Calculator,
+  ArrowRight,
+  CheckCircle2,
+  Phone,
+  Sparkles,
   Briefcase,
-  Layers,
-  ChevronRight,
   Clock
 } from 'lucide-react';
 

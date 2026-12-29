@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { 
   MessageCircle, 
@@ -40,7 +41,8 @@ function resolveActiveFromPath(path: string): string {
   return '';
 }
 
-export default function Header({ currentStep }: HeaderProps) {
+export default function Header(_props: HeaderProps) {
+  void _props;
   const pathname = usePathname();
   const router = useRouter();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -57,14 +59,14 @@ export default function Header({ currentStep }: HeaderProps) {
   }, []);
 
   // Pre-warm and prefetch routes into memory cache & browser cache
-  const warmRoute = (href: string) => {
+  const warmRoute = useCallback((href: string) => {
     try {
       router.prefetch(href);
       if (typeof window !== 'undefined') {
         fetch(href, { priority: 'low' }).catch(() => {});
       }
     } catch {}
-  };
+  }, [router]);
 
   useEffect(() => {
     // Warm all routes 300ms after initial page load
@@ -72,12 +74,15 @@ export default function Header({ currentStep }: HeaderProps) {
       NAV_ITEMS.forEach((item) => warmRoute(item.href));
     }, 300);
     return () => clearTimeout(timer);
-  }, []);
+  }, [warmRoute]);
 
   // Sync active item and turn off navigation indicator when route changes
   useEffect(() => {
-    setIsNavigating(false);
-    setActiveNav(resolveActiveFromPath(pathname));
+    const timer = window.setTimeout(() => {
+      setIsNavigating(false);
+      setActiveNav(resolveActiveFromPath(pathname));
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [pathname]);
 
   // Instant 0ms selection handler
@@ -154,11 +159,12 @@ export default function Header({ currentStep }: HeaderProps) {
             className="flex items-center cursor-pointer group shrink-0 min-w-[140px] sm:min-w-[180px] h-10"
             aria-label="CorporateFilings Home"
           >
-            <img
+            <Image
               src="/images/brand-logo-light.svg"
               alt="CorporateFilings — Statutory Compliance Desk"
               width={188}
               height={36}
+              unoptimized
               className="h-9 w-auto object-contain"
             />
           </Link>

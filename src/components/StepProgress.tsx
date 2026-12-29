@@ -1,15 +1,14 @@
 'use client';
 
 import React from 'react';
-import { 
-  UserCheck, 
-  Building2, 
-  FileText, 
-  Users, 
-  MapPin, 
-  CreditCard, 
-  CheckCircle2, 
-  ChevronRight 
+import {
+  UserCheck,
+  Building2,
+  FileText,
+  Users,
+  MapPin,
+  CreditCard,
+  CheckCircle2
 } from 'lucide-react';
 
 interface StepProgressProps {

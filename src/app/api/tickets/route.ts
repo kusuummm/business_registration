@@ -25,7 +25,7 @@ export async function GET(request: Request) {
     }
 
     return NextResponse.json({ success: true, data: tickets, count: tickets.length });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false, error: 'Failed to fetch tickets' }, { status: 500 });
   }
 }
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json({ success: true, data: ticket }, { status: 201 });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false, error: 'Failed to create ticket' }, { status: 500 });
   }
 }
@@ -77,7 +77,7 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ success: false, error: 'Ticket not found' }, { status: 404 });
     }
     return NextResponse.json({ success: true, data: updated });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false, error: 'Failed to update ticket' }, { status: 500 });
   }
 }

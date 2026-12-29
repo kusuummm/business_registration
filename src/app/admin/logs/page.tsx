@@ -1,21 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import AdminNavbar from '@/components/AdminNavbar';
 import AdminSidebar from '@/components/AdminSidebar';
-import { 
-  ShieldCheck, 
-  ArrowLeft, 
-  Lock, 
-  CheckCircle2, 
-  Search, 
-  RefreshCw,
-  KeyRound,
-  FileText,
-  Server,
-  UserCheck,
-  Terminal
+import {
+  ShieldCheck,
+  Search,
+  FileText
 } from 'lucide-react';
 
 export default function AdminLogsPage() {

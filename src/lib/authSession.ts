@@ -190,7 +190,7 @@ export function hasOrderAccessCookie(request: Request, orderId: string): boolean
   return parsed.orderIds.includes(orderId);
 }
 
-export function sanitizeSettingsForClient<T extends Record<string, any>>(settings: T): T {
+export function sanitizeSettingsForClient<T extends { razorpayKeySecret?: string }>(settings: T): T {
   const secret = typeof settings.razorpayKeySecret === 'string' ? settings.razorpayKeySecret : '';
   const maskedSecret =
     secret.length > 4 ? `••••••••••••${secret.slice(-4)}` : '••••••••••••';
@@ -207,12 +207,12 @@ export function maskPan(pan?: string): string {
   return `${clean.slice(0, 5)}****${clean.slice(-1)}`;
 }
 
-export function sanitizeOrderForResponse<T extends Record<string, any>>(order: T): T {
+export function sanitizeOrderForResponse<T extends { directors?: Array<{ panNumber?: string; aadhaarNumber?: string }> }>(order: T): T {
   if (!order || typeof order !== 'object') return order;
   const directors = Array.isArray(order.directors)
-    ? order.directors.map((d: any) => ({
+    ? order.directors.map((d) => ({
         ...d,
-        panNumber: d.panNumber ? maskPan(d.panNumber) : d.panNumber,
+        panNumber: typeof d.panNumber === 'string' && d.panNumber ? maskPan(d.panNumber) : d.panNumber,
         aadhaarNumber: d.aadhaarNumber
           ? `•••• •••• ${String(d.aadhaarNumber).slice(-4)}`
           : d.aadhaarNumber,

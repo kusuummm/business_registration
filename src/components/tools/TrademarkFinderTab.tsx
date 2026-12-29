@@ -2,8 +2,8 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { Search, Tag, ShieldAlert, CheckCircle2, ArrowRight, Sparkles, Filter, Info, Copy, Check } from 'lucide-react';
-import { TRADEMARK_CLASSES, TrademarkClass } from '@/data/trademarkData';
+import { Search, ShieldAlert, ArrowRight, Sparkles, Info, Copy, Check } from 'lucide-react';
+import { TRADEMARK_CLASSES } from '@/data/trademarkData';
 
 export default function TrademarkFinderTab() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -128,7 +128,7 @@ export default function TrademarkFinderTab() {
           <ShieldAlert className="w-10 h-10 text-amber-400 mx-auto" />
           <h4 className="text-base font-bold text-white">No Matching Trademark Classes Found</h4>
           <p className="text-xs text-slate-400 max-w-md mx-auto">
-            We couldn't find a class matching &quot;{searchQuery}&quot;. Try searching generic terms like &quot;food&quot;, &quot;tech&quot;, &quot;app&quot;, &quot;textile&quot;, or consult our trademark counsel.
+            We couldn&apos;t find a class matching &quot;{searchQuery}&quot;. Try searching generic terms like &quot;food&quot;, &quot;tech&quot;, &quot;app&quot;, &quot;textile&quot;, or consult our trademark counsel.
           </p>
           <button
             type="button"

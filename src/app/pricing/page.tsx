@@ -3,17 +3,10 @@
 import React from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
-import { 
-  Check, 
-  ChevronRight, 
-  Sparkles, 
-  ShieldCheck, 
-  HelpCircle, 
-  ArrowRight,
-  Calculator,
-  Clock,
-  Award,
-  Zap,
+import {
+  Check,
+  ChevronRight,
+  Sparkles,
   X
 } from 'lucide-react';
 

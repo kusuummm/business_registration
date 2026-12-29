@@ -2,16 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { 
-  Building2, 
-  ShieldCheck, 
-  RefreshCw, 
-  LogOut, 
-  ExternalLink, 
-  Bell, 
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import {
+  RefreshCw,
+  LogOut,
+  ExternalLink,
   Phone,
-  Briefcase,
-  Sparkles,
   Menu
 } from 'lucide-react';
 
@@ -26,6 +23,7 @@ export default function PartnerNavbar({
   onRefresh,
   isLoading = false
 }: PartnerNavbarProps) {
+  const router = useRouter();
   const handleSignOut = async () => {
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
@@ -34,7 +32,7 @@ export default function PartnerNavbar({
       localStorage.removeItem('app_partner_auth');
       sessionStorage.removeItem('app_partner_auth');
     } catch {}
-    window.location.href = '/login';
+    router.push('/login');
   };
 
   const segoeStyle = {
@@ -56,11 +54,12 @@ export default function PartnerNavbar({
           aria-label="CorporateFilings Partner Desk"
           className="flex items-center group min-w-[100px] sm:min-w-[130px] h-8"
         >
-          <img
+          <Image
             src="/images/brand-logo-dark.svg"
             alt="CorporateFilings Partner Workbench"
             width={168}
             height={32}
+            unoptimized
             className="h-7 w-auto object-contain"
           />
         </Link>

@@ -847,7 +847,7 @@ export function getAllOrders(): ExtendedOrder[] {
 
 export function getOrderById(id: string): ExtendedOrder | undefined {
   const store = ensureStore();
-  return store.orders.find((o) => o.orderId === id || (o as any).id === id);
+  return store.orders.find((o) => o.orderId === id || (o as ExtendedOrder & { id?: string }).id === id);
 }
 
 export function createOrder(order: ExtendedOrder): ExtendedOrder {
@@ -873,7 +873,7 @@ export function createOrder(order: ExtendedOrder): ExtendedOrder {
 
 export function updateOrder(id: string, updates: Partial<ExtendedOrder>): ExtendedOrder | null {
   const store = ensureStore();
-  const index = store.orders.findIndex((o) => o.orderId === id || (o as any).id === id);
+  const index = store.orders.findIndex((o) => o.orderId === id || (o as ExtendedOrder & { id?: string }).id === id);
   if (index === -1) return null;
 
   store.orders[index] = { ...store.orders[index], ...updates };
@@ -1289,7 +1289,7 @@ export function getCustomerEmails(identifier: string): CustomerEmail[] {
 }
 
 export function markCustomerEmailRead(identifier: string, emailId: string): boolean {
-  const store = ensureStore();
+  ensureStore();
   const customer = getCustomerByIdentifier(identifier);
   if (!customer || !customer.receivedEmails) return false;
 

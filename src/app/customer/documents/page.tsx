@@ -1,26 +1,18 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
 import CustomerNavbar from '@/components/CustomerNavbar';
 import CustomerSidebar from '@/components/CustomerSidebar';
-import { 
-  FileText, 
-  Download, 
-  UploadCloud, 
-  ShieldCheck, 
-  X, 
+import {
+  FileText,
+  Download,
+  UploadCloud,
+  ShieldCheck,
+  X,
   CheckCircle2,
-  Plus,
   Clock,
   Sparkles,
-  KeyRound,
-  FileCheck2,
-  Check,
-  Building2,
-  AlertTriangle,
-  RefreshCw,
-  Award
+  KeyRound
 } from 'lucide-react';
 
 interface VaultDocument {
@@ -62,7 +54,7 @@ export default function CustomerDocumentsPage() {
   });
 
   // DSC Token Inventory State
-  const [dscTokens, setDscTokens] = useState<DscToken[]>([
+  const [dscTokens] = useState<DscToken[]>([
     {
       id: 'dsc-01',
       signatoryName: 'Director 1 (Managing Director)',
@@ -91,31 +83,52 @@ export default function CustomerDocumentsPage() {
 
   useEffect(() => {
     // Load stored company info
-    try {
-      const storedUser = localStorage.getItem('app_customer_user') || localStorage.getItem('app_customer_user');
-      if (storedUser) {
-        const parsed = JSON.parse(storedUser);
-        if (parsed.companyName) setCompanyName(parsed.companyName);
-        if (parsed.name) setSignatoryName(parsed.name);
-      }
-    } catch {}
+    const timer = window.setTimeout(() => {
+      try {
+        const storedUser = localStorage.getItem('app_customer_user') || localStorage.getItem('app_customer_user');
+        if (storedUser) {
+          const parsed = JSON.parse(storedUser);
+          if (parsed.companyName) setCompanyName(parsed.companyName);
+          if (parsed.name) setSignatoryName(parsed.name);
+        }
+      } catch {}
+    }, 0);
 
     fetch('/api/orders')
       .then((res) => res.json())
       .then((json) => {
         if (json.success && Array.isArray(json.data) && json.data.length > 0) {
           const docs: VaultDocument[] = [];
-          json.data.forEach((ord: any) => {
+          interface DocDirector {
+            fullName?: string;
+            name?: string;
+          }
+          interface DocOrderItem {
+            orderId?: string;
+            id?: string;
+            companyName?: string;
+            createdAt?: string;
+            adminApproved?: boolean;
+            certificateUploaded?: boolean;
+            directors?: DocDirector[];
+            company?: {
+              primaryName?: string;
+              stateCode?: string;
+              state?: string;
+              directors?: DocDirector[];
+            };
+          }
+          json.data.forEach((ord: DocOrderItem) => {
             const cName = ord.company?.primaryName || ord.companyName || 'Entity';
             const date = (ord.createdAt || new Date().toISOString()).slice(0, 10);
             
             // If order has directors
-            const directorsList = Array.isArray(ord.directors)
+            const directorsList: DocDirector[] = Array.isArray(ord.directors)
               ? ord.directors
               : Array.isArray(ord.company?.directors)
               ? ord.company.directors
               : [];
-            directorsList.forEach((d: any, idx: number) => {
+            directorsList.forEach((d: DocDirector, idx: number) => {
                 const dirName = d.fullName || d.name || `Director ${idx + 1}`;
                 docs.push({
                   id: `doc-pan-${ord.orderId || ord.id}-${idx}`,
@@ -179,6 +192,7 @@ export default function CustomerDocumentsPage() {
       })
       .catch((err) => console.error('Error fetching vault documents:', err))
       .finally(() => setIsLoading(false));
+    return () => window.clearTimeout(timer);
   }, []);
 
   const handleDownloadDoc = (filename: string, title?: string) => {
@@ -755,7 +769,7 @@ Signature: ${signatoryName}`;
                 </label>
                 <select
                   value={newDocData.category}
-                  onChange={(e) => setNewDocData({ ...newDocData, category: e.target.value as any })}
+                  onChange={(e) => setNewDocData({ ...newDocData, category: e.target.value as VaultDocument['category'] })}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg font-medium text-slate-900 focus:bg-white focus:outline-none focus:border-blue-600 cursor-pointer"
                 >
                   <option value="KYC">KYC Identity Documents (PAN / Aadhaar)</option>

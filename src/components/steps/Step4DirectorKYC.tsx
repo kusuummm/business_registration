@@ -1,16 +1,13 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { 
-  Users, 
-  UserCheck, 
-  ShieldCheck, 
-  Lock, 
-  Upload, 
-  CheckCircle2, 
-  ArrowRight, 
+import {
+  UserCheck,
+  ShieldCheck,
+  Lock,
+  CheckCircle2,
+  ArrowRight,
   ArrowLeft,
-  AlertCircle,
   FileText,
   Sparkles
 } from 'lucide-react';

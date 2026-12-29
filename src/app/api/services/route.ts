@@ -6,7 +6,7 @@ export async function GET() {
   try {
     const services = getAllServices();
     return NextResponse.json({ success: true, data: services, services, count: services.length });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false, error: 'Failed to fetch services' }, { status: 500 });
   }
 }
@@ -39,7 +39,7 @@ export async function PUT(request: Request) {
     }
     const updated = upsertService(body);
     return NextResponse.json({ success: true, data: updated });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false, error: 'Failed to update service' }, { status: 500 });
   }
 }
@@ -58,7 +58,7 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ success: false, error: 'Service not found' }, { status: 404 });
     }
     return NextResponse.json({ success: true, data: updated });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false, error: 'Failed to update service' }, { status: 500 });
   }
 }

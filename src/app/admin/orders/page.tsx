@@ -1,40 +1,75 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
 import AdminNavbar from '@/components/AdminNavbar';
 import AdminSidebar from '@/components/AdminSidebar';
-import { 
-  Layers, 
-  ArrowLeft, 
-  ShieldCheck, 
-  CheckCircle2, 
-  Upload, 
-  Clock, 
-  Search, 
-  Filter, 
-  Users, 
-  FileText, 
-  ExternalLink,
-  Building2,
+import {
+  Layers,
+  CheckCircle2,
+  Upload,
+  Clock,
+  Search,
   RefreshCw,
-  AlertTriangle,
-  Download,
   CheckCircle,
-  Clock4,
-  FileCheck,
   Check,
   Eye,
   X
 } from 'lucide-react';
 
+interface AdminOrderDirector {
+  fullName?: string;
+  panNumber?: string;
+  aadhaarNumber?: string;
+  panDocName?: string;
+  aadhaarDocName?: string;
+}
+
+interface AdminOrderRecord {
+  orderId?: string;
+  id?: string;
+  customerName?: string;
+  companyName?: string;
+  mobile?: string;
+  email?: string;
+  service?: string;
+  amount?: number;
+  status?: string;
+  state?: string;
+  createdAt?: string;
+  adminApproved?: boolean;
+  adminApprovedAt?: string;
+  docVerificationStatus?: string;
+  certificateUploaded?: boolean;
+  assignedPartner?: string;
+  assignedCs?: { name?: string };
+  docsPending?: string;
+  totalAmount?: number;
+  auth?: { name?: string; email?: string; mobile?: string };
+  company?: {
+    primaryName?: string;
+    entityType?: string;
+    stateCode?: string;
+    authorizedCapital?: number;
+    officeAddress?: {
+      city?: string;
+      line1?: string;
+      pincode?: string;
+      utilityBillType?: string;
+      utilityBillDocName?: string;
+      hasNoc?: boolean;
+    };
+  };
+  pricing?: { totalAmount?: number; grandTotal?: number };
+  directors?: AdminOrderDirector[];
+}
+
 export default function AdminOrdersPage() {
-  const [orders, setOrders] = useState<any[]>([]);
+  const [orders, setOrders] = useState<AdminOrderRecord[]>([]);
   const [filterStatus, setFilterStatus] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isSuccessBanner, setIsSuccessBanner] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [inspectDocOrder, setInspectDocOrder] = useState<any | null>(null);
+  const [inspectDocOrder, setInspectDocOrder] = useState<AdminOrderRecord | null>(null);
 
   const fetchOrders = () => {
     setIsLoading(true);
@@ -52,7 +87,10 @@ export default function AdminOrdersPage() {
   };
 
   useEffect(() => {
-    fetchOrders();
+    const timer = window.setTimeout(() => {
+      fetchOrders();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // Admin Document Verification Approval Handler
@@ -283,10 +321,9 @@ export default function AdminOrdersPage() {
               </div>
             ) : (
               filteredOrders.map((ord) => {
-                const orderId = ord.orderId || ord.id;
+                const orderId = ord.orderId || ord.id || '';
                 const customerName = ord.customerName || ord.auth?.name || 'Applicant';
                 const customerMobile = ord.auth?.mobile || ord.mobile || '';
-                const customerEmail = ord.auth?.email || ord.email || '';
                 const companyName = ord.companyName || ord.company?.primaryName || 'Proposed Entity';
                 const state = ord.state || ord.company?.stateCode || 'MH';
                 const service = ord.service || ord.company?.entityType || 'Corporate Registration';
@@ -361,7 +398,7 @@ export default function AdminOrdersPage() {
                         </span>
                         <div className="text-slate-700 space-y-0.5">
                           {ord.directors && ord.directors.length > 0 ? (
-                            ord.directors.map((d: any, i: number) => (
+                            ord.directors.map((d: AdminOrderDirector, i: number) => (
                               <p key={i} className="truncate">
                                 <strong>{d.fullName || `Director ${i + 1}`}:</strong> PAN {d.panNumber || 'Submitted'} • Aadhaar {d.aadhaarNumber ? `XXXX-${d.aadhaarNumber.slice(-4)}` : 'Submitted'}
                               </p>
@@ -505,7 +542,7 @@ export default function AdminOrdersPage() {
               <div className="space-y-2">
                 {(inspectDocOrder.directors || [
                   { fullName: 'Director 1', panNumber: 'ABCDE1234F', aadhaarNumber: 'XXXX-XXXX-8921', panDocName: 'PAN_Copy.pdf', aadhaarDocName: 'Aadhaar_Copy.pdf' }
-                ]).map((dir: any, idx: number) => (
+                ]).map((dir: AdminOrderDirector, idx: number) => (
                   <div key={idx} className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-slate-900">{dir.fullName || `Director ${idx + 1}`}</span>
@@ -561,7 +598,7 @@ export default function AdminOrdersPage() {
               {!inspectDocOrder.adminApproved && inspectDocOrder.docVerificationStatus !== 'Approved' ? (
                 <button
                   type="button"
-                  onClick={() => handleApproveDocuments(inspectDocOrder.orderId || inspectDocOrder.id)}
+                  onClick={() => handleApproveDocuments(inspectDocOrder.orderId || inspectDocOrder.id || '')}
                   className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5 shadow-xs"
                 >
                   <Check className="w-4 h-4 stroke-[2.5]" />

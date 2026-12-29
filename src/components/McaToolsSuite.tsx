@@ -2,20 +2,16 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { 
-  Search, 
-  CheckCircle2, 
-  AlertTriangle, 
-  XCircle, 
-  Sparkles, 
-  Calculator, 
-  ArrowRight, 
-  ShieldCheck, 
-  RefreshCw, 
-  Building2, 
-  Landmark, 
-  Coins, 
-  HelpCircle,
+import {
+  Search,
+  CheckCircle2,
+  AlertTriangle,
+  XCircle,
+  Sparkles,
+  Calculator,
+  ArrowRight,
+  ShieldCheck,
+  Landmark,
   Copy,
   Check,
   Tag,
@@ -217,7 +213,7 @@ export default function McaToolsSuite() {
     const baseStamp = selectedStateObj.stampDuty || 1000;
     
     // Scale stamp duty for higher authorized capital
-    let moaDuty = Math.round(baseStamp * 0.4);
+    const moaDuty = Math.round(baseStamp * 0.4);
     let aoaDuty = Math.round(baseStamp * 0.6);
 
     // Some states scale AOA duty above 10 Lakhs (e.g. Maharashtra, Punjab 1%, Delhi)
@@ -663,7 +659,7 @@ export default function McaToolsSuite() {
               </label>
               <select
                 value={dutyEntityType}
-                onChange={(e) => setDutyEntityType(e.target.value as any)}
+                onChange={(e) => setDutyEntityType(e.target.value as 'Pvt Ltd' | 'LLP' | 'OPC')}
                 className="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white font-bold text-sm focus:outline-none focus:border-blue-500 shadow-inner cursor-pointer"
               >
                 <option value="Pvt Ltd">Private Limited Company</option>

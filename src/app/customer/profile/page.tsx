@@ -15,17 +15,57 @@ import {
   Clock
 } from 'lucide-react';
 
+interface ProfileDirector {
+  name?: string;
+  designation?: string;
+  nationality?: string;
+  din?: string;
+}
+
+interface ProfileOrder {
+  orderId?: string;
+  companyName?: string;
+  pan?: string;
+  tan?: string;
+  state?: string;
+  company?: {
+    primaryName?: string;
+    entityType?: string;
+    authorizedCapital?: number;
+    stateCode?: string;
+    directors?: ProfileDirector[];
+    officeAddress?: {
+      line1?: string;
+      city?: string;
+      state?: string;
+      pincode?: string;
+    };
+  };
+  cin?: string;
+  status?: string;
+  createdAt?: string;
+}
+
+interface StoredCustomerUser {
+  name?: string;
+  email?: string;
+  mobile?: string;
+  companyName?: string;
+}
+
 export default function CustomerProfilePage() {
-  const [orders, setOrders] = useState<any[]>([]);
+  const [orders, setOrders] = useState<ProfileOrder[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [storedUser, setStoredUser] = useState<any>(null);
+  const [storedUser, setStoredUser] = useState<StoredCustomerUser | null>(null);
 
   useEffect(() => {
-    try {
-      const u = localStorage.getItem('app_customer_user') || localStorage.getItem('app_customer_user');
-      if (u) setStoredUser(JSON.parse(u));
-    } catch {}
+    const timer = window.setTimeout(() => {
+      try {
+        const u = localStorage.getItem('app_customer_user') || localStorage.getItem('app_customer_user');
+        if (u) setStoredUser(JSON.parse(u));
+      } catch {}
+    }, 0);
 
     fetch('/api/orders')
       .then((res) => res.json())
@@ -36,6 +76,7 @@ export default function CustomerProfilePage() {
       })
       .catch((err) => console.error('Error fetching orders for profile:', err))
       .finally(() => setIsLoading(false));
+    return () => window.clearTimeout(timer);
   }, []);
 
   const copyToClipboard = (text: string, label: string) => {
@@ -113,7 +154,7 @@ export default function CustomerProfilePage() {
                         {currentOrder.cin && (
                           <button 
                             type="button" 
-                            onClick={() => copyToClipboard(currentOrder.cin, 'cin')}
+                            onClick={() => copyToClipboard(currentOrder.cin || '', 'cin')}
                             className="text-slate-400 hover:text-slate-700 cursor-pointer"
                             title="Copy CIN"
                           >
@@ -132,7 +173,7 @@ export default function CustomerProfilePage() {
                         {currentOrder.pan && (
                           <button 
                             type="button" 
-                            onClick={() => copyToClipboard(currentOrder.pan, 'pan')}
+                            onClick={() => copyToClipboard(currentOrder.pan || '', 'pan')}
                             className="text-slate-400 hover:text-slate-700 cursor-pointer"
                             title="Copy PAN"
                           >
@@ -204,7 +245,7 @@ export default function CustomerProfilePage() {
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
-                          {directors.map((d: any, idx: number) => (
+                          {directors.map((d: ProfileDirector, idx: number) => (
                             <tr key={idx}>
                               <td className="p-3 font-bold text-slate-900">{d.name || `Director ${idx + 1}`}</td>
                               <td className="p-3 font-semibold text-slate-800">{d.designation || 'Director'}</td>

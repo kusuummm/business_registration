@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { 
@@ -35,7 +35,6 @@ interface AdminSidebarProps {
 export default function AdminSidebar({
   activeItem = 'overview',
   onTabSelect,
-  onSignOut
 }: AdminSidebarProps) {
   const pathname = usePathname();
 
@@ -46,16 +45,19 @@ export default function AdminSidebar({
 
   // Load persisted preference immediately on mount
   useEffect(() => {
-    try {
-      const savedCollapsed = localStorage.getItem('app_admin_sidebar_collapsed');
-      if (savedCollapsed === 'true') {
-        setIsCollapsed(true);
-      }
-      const savedHidden = localStorage.getItem('app_admin_sidebar_hidden');
-      if (savedHidden === 'true') {
-        setIsCompletelyHidden(true);
-      }
-    } catch {}
+    const timer = window.setTimeout(() => {
+      try {
+        const savedCollapsed = localStorage.getItem('app_admin_sidebar_collapsed');
+        if (savedCollapsed === 'true') {
+          setIsCollapsed(true);
+        }
+        const savedHidden = localStorage.getItem('app_admin_sidebar_hidden');
+        if (savedHidden === 'true') {
+          setIsCompletelyHidden(true);
+        }
+      } catch {}
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // Persist states non-blockingly
@@ -69,6 +71,16 @@ export default function AdminSidebar({
     try {
       localStorage.setItem('app_admin_sidebar_hidden', String(isCompletelyHidden));
     } catch {}
+  }, [isCompletelyHidden]);
+
+  // Instant zero-delay toggle
+  const toggleSidebar = useCallback(() => {
+    if (isCompletelyHidden) {
+      setIsCompletelyHidden(false);
+      setIsCollapsed(false);
+      return;
+    }
+    setIsCollapsed((prev) => !prev);
   }, [isCompletelyHidden]);
 
   // Keyboard shortcut listener: Ctrl+B or Cmd+B to toggle sidebar instantly
@@ -90,17 +102,7 @@ export default function AdminSidebar({
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('bf_toggle_sidebar', handleExternalToggle);
     };
-  }, [isCollapsed, isCompletelyHidden]);
-
-  // Instant zero-delay toggle
-  const toggleSidebar = () => {
-    if (isCompletelyHidden) {
-      setIsCompletelyHidden(false);
-      setIsCollapsed(false);
-      return;
-    }
-    setIsCollapsed((prev) => !prev);
-  };
+  }, [toggleSidebar]);
 
   const handleHideCompletely = () => {
     setIsCompletelyHidden(true);

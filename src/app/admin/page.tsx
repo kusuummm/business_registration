@@ -1,23 +1,19 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { 
-  Settings2, 
-  DollarSign, 
-  Users, 
-  FileCheck, 
-  Layers, 
-  TrendingUp, 
-  Plus, 
-  Edit3, 
-  CheckCircle2, 
-  XCircle, 
-  Upload, 
-  ShieldCheck, 
-  Building2, 
-  Download, 
-  Eye, 
+import Image from 'next/image';
+import {
+  DollarSign,
+  Users,
+  Layers,
+  TrendingUp,
+  Plus,
+  CheckCircle2,
+  XCircle,
+  Upload,
+  ShieldCheck,
+  Eye,
   EyeOff,
   AlertTriangle,
   Sparkles,
@@ -29,28 +25,87 @@ import {
   RefreshCw,
   KeyRound,
   Mail,
-  LogOut,
   ShieldAlert,
   Check,
   Receipt,
   FileText,
-  PanelLeft,
-  Star,
-  Award,
-  Briefcase,
-  Home,
-  Files,
-  PieChart,
-  Contact,
   Search,
-  Filter,
   UserPlus
 } from 'lucide-react';
 import AdminNavbar from '@/components/AdminNavbar';
 import AdminSidebar, { AdminTab } from '@/components/AdminSidebar';
 import { INITIAL_SERVICES, ServiceItem } from '@/data/servicesData';
-import { STATE_STAMP_DUTY } from '@/data/pricingData';
 import { PARTNERS_DATA, Partner } from '@/data/partnersData';
+
+interface AdminOrderItem {
+  orderId?: string;
+  id?: string;
+  customerName?: string;
+  companyName?: string;
+  service?: string | { name?: string };
+  serviceName?: string;
+  state?: string;
+  amount?: number;
+  status?: string;
+  adminApproved?: boolean;
+  docVerificationStatus?: string;
+  certificateUploaded?: boolean;
+  assignedPartner?: string;
+  assignedCs?: { name?: string };
+  auth?: { name?: string; email?: string; mobile?: string };
+  company?: { primaryName?: string; entityType?: string; stateCode?: string };
+  pricing?: { totalAmount?: number; baseFee?: number };
+}
+
+interface AdminPayoutItem {
+  id: string;
+  partner?: string;
+  amount?: number;
+  feeEarned?: number;
+  bank?: string;
+  orders?: number;
+  status: string;
+}
+
+interface AdminCallbackItem {
+  id: string;
+  name?: string;
+  mobile?: string;
+  service?: string;
+  city?: string;
+  status: string;
+  createdAt?: string;
+  requestedAt?: string;
+}
+
+interface AdminEmailPreview {
+  from?: string;
+  to?: string;
+  sentAt?: string;
+  subject?: string;
+  bodySnippet?: string;
+}
+
+interface AdminPasswordRequestItem {
+  id: string;
+  customerName?: string;
+  customerEmail?: string;
+  customerMobile?: string;
+  companyName?: string;
+  reason?: string;
+  urgency?: string;
+  status: string;
+  createdAt?: string;
+  emailDispatchDetails?: AdminEmailPreview;
+}
+
+interface AdminCustomerItem {
+  id?: string;
+  name?: string;
+  email?: string;
+  mobile?: string;
+  companyName?: string;
+}
 
 export default function AdminDashboardPage() {
   // Authentication & Security Guard States
@@ -77,19 +132,19 @@ export default function AdminDashboardPage() {
   const [editingService, setEditingService] = useState<ServiceItem | null>(null);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isSuccessBanner, setIsSuccessBanner] = useState('');
-  const [orders, setOrders] = useState<any[]>([]);
-  const [payouts, setPayouts] = useState<any[]>([]);
-  const [callbacks, setCallbacks] = useState<any[]>([]);
+  const [orders, setOrders] = useState<AdminOrderItem[]>([]);
+  const [payouts, setPayouts] = useState<AdminPayoutItem[]>([]);
+  const [callbacks, setCallbacks] = useState<AdminCallbackItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   // Customer Password Requests State
-  const [passwordRequests, setPasswordRequests] = useState<any[]>([]);
-  const [selectedPasswordRequest, setSelectedPasswordRequest] = useState<any | null>(null);
+  const [passwordRequests, setPasswordRequests] = useState<AdminPasswordRequestItem[]>([]);
+  const [selectedPasswordRequest, setSelectedPasswordRequest] = useState<AdminPasswordRequestItem | null>(null);
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
   const [adminNewPassword, setAdminNewPassword] = useState('');
   const [adminResetNotes, setAdminResetNotes] = useState('');
   const [isExecutingReset, setIsExecutingReset] = useState(false);
-  const [dispatchedEmailPreview, setDispatchedEmailPreview] = useState<any | null>(null);
+  const [dispatchedEmailPreview, setDispatchedEmailPreview] = useState<AdminEmailPreview | null>(null);
   const [isEmailPreviewOpen, setIsEmailPreviewOpen] = useState(false);
   const [passwordFilterStatus, setPasswordFilterStatus] = useState<string>('all');
   const [passwordSearchQuery, setPasswordSearchQuery] = useState<string>('');
@@ -235,8 +290,19 @@ export default function AdminDashboardPage() {
     setForgotMessage('Administrator master credentials updated successfully! You can now log in.');
   };
 
+  const refreshPasswordRequests = useCallback(() => {
+    fetch('/api/password-requests')
+      .then((res) => res.json())
+      .then((json) => {
+        if (json.success && Array.isArray(json.data)) {
+          setPasswordRequests(json.data);
+        }
+      })
+      .catch((err) => console.log('Password requests API error:', err));
+  }, []);
+
   // Fetch all backend store data on mount
-  const refreshAdminData = () => {
+  const refreshAdminData = useCallback(() => {
     setIsLoading(true);
 
     // 1. Fetch live dynamic services
@@ -285,29 +351,20 @@ export default function AdminDashboardPage() {
 
     // 5. Fetch Customer Password Reset Requests
     refreshPasswordRequests();
-  };
-
-  const refreshPasswordRequests = () => {
-    fetch('/api/password-requests')
-      .then((res) => res.json())
-      .then((json) => {
-        if (json.success && Array.isArray(json.data)) {
-          setPasswordRequests(json.data);
-        }
-      })
-      .catch((err) => console.log('Password requests API error:', err));
-  };
+  }, [refreshPasswordRequests]);
 
   const handleGeneratePassword = () => {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*';
+    const bytes = new Uint8Array(12);
+    crypto.getRandomValues(bytes);
     let pwd = '';
     for (let i = 0; i < 12; i++) {
-      pwd += chars.charAt(Math.floor(Math.random() * chars.length));
+      pwd += chars.charAt(bytes[i] % chars.length);
     }
     setAdminNewPassword(pwd);
   };
 
-  const handleOpenResetModal = (req: any) => {
+  const handleOpenResetModal = (req: AdminPasswordRequestItem) => {
     setSelectedPasswordRequest(req);
     handleGeneratePassword();
     setAdminResetNotes('');
@@ -354,7 +411,7 @@ export default function AdminDashboardPage() {
   const [isDirectResetOpen, setIsDirectResetOpen] = useState(false);
   const [directCustomerEmail, setDirectCustomerEmail] = useState('');
   const [directNewPassword, setDirectNewPassword] = useState('');
-  const [allCustomersList, setAllCustomersList] = useState<any[]>([]);
+  const [allCustomersList, setAllCustomersList] = useState<AdminCustomerItem[]>([]);
   const [isExecutingDirectReset, setIsExecutingDirectReset] = useState(false);
 
   const fetchAllCustomers = () => {
@@ -416,15 +473,20 @@ export default function AdminDashboardPage() {
   };
 
   useEffect(() => {
-    refreshAdminData();
-    fetchAllCustomers();
+    const timer = window.setTimeout(() => {
+      refreshAdminData();
+      fetchAllCustomers();
+    }, 0);
 
     // Dynamic live polling every 4 seconds to sync incoming customer password requests
     const poll = setInterval(() => {
       refreshPasswordRequests();
     }, 4000);
-    return () => clearInterval(poll);
-  }, []);
+    return () => {
+      window.clearTimeout(timer);
+      clearInterval(poll);
+    };
+  }, [refreshAdminData, refreshPasswordRequests]);
 
   // Handle Dynamic Service Edit Save -> PUT to backend API
   const handleSaveService = async (e: React.FormEvent) => {
@@ -594,15 +656,6 @@ export default function AdminDashboardPage() {
     }
   };
 
-  // Tab Switch & Scroll Handler for KPI Cards
-  const handleCardClick = (tab: 'pricing' | 'orders' | 'callbacks' | 'payouts' | 'logs' | 'passwords') => {
-    setActiveTab(tab as AdminTab);
-    const tabsElement = document.getElementById('admin-tabs');
-    if (tabsElement) {
-      tabsElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   // Render Secure Super Admin Authentication Screen if not logged in
   if (!isAuthenticated) {
     return (
@@ -615,11 +668,12 @@ export default function AdminDashboardPage() {
         <div className="border-b border-slate-800/90 bg-[#0F2744] px-4 sm:px-6 py-2.5 sm:py-3 shrink-0 shadow-md relative z-10">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             <Link href="/" className="flex items-center cursor-pointer min-w-[100px] h-7" aria-label="CorporateFilings Home">
-              <img
+              <Image
                 src="/images/brand-logo-light.svg"
                 alt="CorporateFilings"
                 width={150}
                 height={28}
+                unoptimized
                 className="h-7 w-auto object-contain"
               />
             </Link>
@@ -1181,7 +1235,7 @@ export default function AdminDashboardPage() {
                               <p className="font-bold text-slate-900">{ord.companyName || ord.company?.primaryName || 'Proposed Entity'}</p>
                               <p className="text-[10px] text-slate-500">{ord.customerName || ord.auth?.name || 'Applicant'}</p>
                             </td>
-                            <td className="p-3.5 font-semibold text-slate-700">{ord.serviceName || ord.service?.name || 'Corporate Registration'}</td>
+                            <td className="p-3.5 font-semibold text-slate-700">{ord.serviceName || (typeof ord.service === 'string' ? ord.service : ord.service?.name) || 'Corporate Registration'}</td>
                             <td className="p-3.5">
                               <span className="text-[11px] font-bold text-purple-700 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-lg">
                                 {ord.assignedPartner || 'Unassigned'}
@@ -1451,15 +1505,14 @@ export default function AdminDashboardPage() {
             ) : (
               <div className="space-y-4">
                 {orders.map((ord) => {
-                  const orderId = ord.orderId || ord.id;
+                  const orderId = ord.orderId || ord.id || '';
                   const customerName = ord.customerName || ord.auth?.name || 'Applicant';
                   const companyName = ord.companyName || ord.company?.primaryName || 'Proposed Entity';
                   const state = ord.state || ord.company?.stateCode || 'MH';
-                  const service = ord.service || ord.company?.entityType || 'Corporate Filing';
+                  const service = (typeof ord.service === 'string' ? ord.service : ord.service?.name) || ord.company?.entityType || 'Corporate Filing';
                   const amount = ord.amount || ord.pricing?.totalAmount || 0;
                   const status = ord.status || 'In Review';
                   const assignedPartner = ord.assignedPartner || ord.assignedCs?.name || 'Unassigned';
-                  const docsPending = ord.docsPending || 'Pending Verification';
                   const certificateUploaded = ord.certificateUploaded;
 
                   const isCompleted = status.toLowerCase().includes('incorporated') || status.toLowerCase().includes('complete');
@@ -1720,7 +1773,7 @@ export default function AdminDashboardPage() {
                         <td className="p-4 font-semibold text-slate-700">{p.orders} Orders</td>
                         <td className="p-4">
                           <span className="font-mono font-black text-emerald-800 text-sm bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 inline-block">
-                            ₹{p.feeEarned.toLocaleString('en-IN')}
+                            ₹{(p.feeEarned ?? 0).toLocaleString('en-IN')}
                           </span>
                         </td>
                         <td className="p-4 font-mono text-slate-600">{p.bank}</td>
@@ -1735,7 +1788,7 @@ export default function AdminDashboardPage() {
                           {p.status !== 'Processed' ? (
                             <button
                               type="button"
-                              onClick={() => handleDisbursePayout(p.id, p.feeEarned)}
+                              onClick={() => handleDisbursePayout(p.id, p.feeEarned ?? 0)}
                               className="px-3.5 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl text-xs font-bold transition shadow-xs cursor-pointer flex items-center gap-1.5 ml-auto"
                             >
                               <DollarSign className="w-3.5 h-3.5" />
@@ -2064,9 +2117,9 @@ export default function AdminDashboardPage() {
                         const matchesSearch =
                           !query ||
                           req.id.toLowerCase().includes(query) ||
-                          req.customerName.toLowerCase().includes(query) ||
-                          req.customerEmail.toLowerCase().includes(query) ||
-                          req.companyName.toLowerCase().includes(query);
+                          (req.customerName || '').toLowerCase().includes(query) ||
+                          (req.customerEmail || '').toLowerCase().includes(query) ||
+                          (req.companyName || '').toLowerCase().includes(query);
 
                         return matchesFilter && matchesSearch;
                       })
@@ -2104,7 +2157,7 @@ export default function AdminDashboardPage() {
                             </div>
                           </td>
                           <td className="py-3.5 px-4 text-slate-600">
-                            {new Date(req.createdAt).toLocaleString('en-IN', {
+                            {new Date(req.createdAt || '').toLocaleString('en-IN', {
                               dateStyle: 'medium',
                               timeStyle: 'short'
                             })}
@@ -2134,7 +2187,7 @@ export default function AdminDashboardPage() {
                                   <button
                                     type="button"
                                     onClick={() => {
-                                      setDispatchedEmailPreview(req.emailDispatchDetails);
+                                      setDispatchedEmailPreview(req.emailDispatchDetails || null);
                                       setIsEmailPreviewOpen(true);
                                     }}
                                     className="px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center gap-1 cursor-pointer"
@@ -2568,7 +2621,7 @@ export default function AdminDashboardPage() {
                 <div className="bg-slate-50 p-3 border-b border-slate-200 space-y-1 font-mono text-[11px]">
                   <div className="flex justify-between">
                     <span className="text-slate-500">Dispatched:</span>
-                    <span className="text-slate-800 font-bold">{new Date(dispatchedEmailPreview.sentAt).toLocaleString('en-IN')}</span>
+                    <span className="text-slate-800 font-bold">{new Date(dispatchedEmailPreview.sentAt || '').toLocaleString('en-IN')}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-500">From:</span>

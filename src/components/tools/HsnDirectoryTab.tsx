@@ -2,8 +2,8 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { Search, Receipt, Tag, Info, Copy, Check, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
-import { HSN_SAC_DIRECTORY, HsnItem } from '@/data/hsnData';
+import { Search, Receipt, Info, Copy, Check, ArrowRight, ShieldCheck } from 'lucide-react';
+import { HSN_SAC_DIRECTORY } from '@/data/hsnData';
 
 export default function HsnDirectoryTab() {
   const [searchQuery, setSearchQuery] = useState('');

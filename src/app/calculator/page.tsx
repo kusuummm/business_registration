@@ -1,17 +1,10 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import Header from '@/components/Header';
 import McaToolsSuite from '@/components/McaToolsSuite';
-import { 
-  Calculator, 
-  Sparkles, 
-  ShieldCheck, 
-  FileText, 
-  CheckCircle2, 
-  Landmark, 
-  ArrowRight,
+import {
+  Sparkles,
   Info
 } from 'lucide-react';
 

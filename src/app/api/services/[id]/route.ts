@@ -13,7 +13,7 @@ export async function GET(
       return NextResponse.json({ success: false, error: 'Service not found' }, { status: 404 });
     }
     return NextResponse.json({ success: true, data: service });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
   }
 }
@@ -33,7 +33,7 @@ export async function PATCH(
       return NextResponse.json({ success: false, error: 'Service not found' }, { status: 404 });
     }
     return NextResponse.json({ success: true, data: updated });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false, error: 'Failed to update service' }, { status: 500 });
   }
 }

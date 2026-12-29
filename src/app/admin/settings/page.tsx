@@ -3,34 +3,26 @@
 import React, { useState, useEffect } from 'react';
 import AdminNavbar from '@/components/AdminNavbar';
 import AdminSidebar from '@/components/AdminSidebar';
-import { 
-  Settings, 
-  ShieldCheck, 
-  CheckCircle2, 
-  KeyRound, 
-  Server, 
-  Bell, 
-  Lock, 
+import {
+  CheckCircle2,
+  KeyRound,
+  Server,
+  Bell,
+  Lock,
   Database,
   Save,
-  RefreshCw,
   Landmark,
   Building2,
   Mail,
-  Phone,
   MessageSquare,
   Check,
-  AlertTriangle,
   Download,
   Copy,
   Eye,
   EyeOff,
-  Cpu,
   Clock,
   Sliders,
-  FileText,
   Users,
-  Globe,
   Radio,
   FileCheck,
   Palette,
@@ -54,7 +46,7 @@ type SettingsTab = 'general' | 'theme' | 'verification' | 'gateways' | 'payments
 export default function AdminSettingsPage() {
   const [activeTab, setActiveTab] = useState<SettingsTab>('general');
   const [formData, setFormData] = useState<PlatformSettings>(DEFAULT_SETTINGS);
-  const [isLoading, setIsLoading] = useState(true);
+  const [, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [savedBanner, setSavedBanner] = useState('');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -83,26 +75,29 @@ export default function AdminSettingsPage() {
 
   // Load Admin Theme on Mount
   useEffect(() => {
-    try {
-      const storedTheme = localStorage.getItem('app_admin_theme');
-      const storedDarkness = localStorage.getItem('app_admin_darkness');
-      const customBg = localStorage.getItem('app_admin_bg_color');
+    const timer = window.setTimeout(() => {
+      try {
+        const storedTheme = localStorage.getItem('app_admin_theme');
+        const storedDarkness = localStorage.getItem('app_admin_darkness');
+        const customBg = localStorage.getItem('app_admin_bg_color');
 
-      const initialDarkness = storedDarkness !== null ? parseInt(storedDarkness, 10) : 80;
-      setAdminDarknessLevel(initialDarkness);
+        const initialDarkness = storedDarkness !== null ? parseInt(storedDarkness, 10) : 80;
+        setAdminDarknessLevel(initialDarkness);
 
-      if (storedTheme === 'custom' && customBg) {
-        setSelectedAdminTheme('custom');
-        setAdminCustomHex(customBg);
-        setCurrentAdminThemeConfig(createAdminCustomTheme(customBg, initialDarkness));
-      } else if (storedTheme) {
-        setSelectedAdminTheme(storedTheme);
-        setCurrentAdminThemeConfig(getAdminPresetTheme(storedTheme, initialDarkness));
-      } else {
-        setSelectedAdminTheme('navy');
-        setCurrentAdminThemeConfig(getAdminPresetTheme('navy', 80));
-      }
-    } catch {}
+        if (storedTheme === 'custom' && customBg) {
+          setSelectedAdminTheme('custom');
+          setAdminCustomHex(customBg);
+          setCurrentAdminThemeConfig(createAdminCustomTheme(customBg, initialDarkness));
+        } else if (storedTheme) {
+          setSelectedAdminTheme(storedTheme);
+          setCurrentAdminThemeConfig(getAdminPresetTheme(storedTheme, initialDarkness));
+        } else {
+          setSelectedAdminTheme('navy');
+          setCurrentAdminThemeConfig(getAdminPresetTheme('navy', 80));
+        }
+      } catch {}
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const handleAdminDarknessChange = (newDarkness: number) => {
@@ -191,7 +186,7 @@ export default function AdminSettingsPage() {
       });
   }, []);
 
-  const handleChange = (field: keyof PlatformSettings, value: any) => {
+  const handleChange = <K extends keyof PlatformSettings>(field: K, value: PlatformSettings[K]) => {
     setFormData((prev) => ({
       ...prev,
       [field]: value
@@ -239,7 +234,7 @@ export default function AdminSettingsPage() {
           msg: data.message
         });
       }
-    } catch (err) {
+    } catch {
       setMcaTestResult({
         status: 'FAILED',
         latency: 0,
@@ -265,7 +260,7 @@ export default function AdminSettingsPage() {
         setEmailTestResult(`Test email delivered to ${formData.supportEmail} via ${formData.emailSmtpHost}`);
         setTimeout(() => setEmailTestResult(null), 6000);
       }
-    } catch (err) {
+    } catch {
       setEmailTestResult('Failed to deliver test email. Verify SMTP credentials.');
     } finally {
       setIsTestingEmail(false);
@@ -1177,7 +1172,7 @@ export default function AdminSettingsPage() {
                           <label className="block font-semibold text-slate-700 mb-1">Gateway Environment</label>
                           <select
                             value={formData.mcaEnvironment}
-                            onChange={(e) => handleChange('mcaEnvironment', e.target.value as any)}
+                            onChange={(e) => handleChange('mcaEnvironment', e.target.value as PlatformSettings['mcaEnvironment'])}
                             className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 text-xs font-medium focus:outline-none focus:border-blue-500"
                           >
                             <option value="production">Production (mca.gov.in Official V3)</option>
@@ -1218,7 +1213,7 @@ export default function AdminSettingsPage() {
                         <label className="block font-semibold text-slate-700 mb-1">Approved eSign Provider</label>
                         <select
                           value={formData.esignProvider}
-                          onChange={(e) => handleChange('esignProvider', e.target.value as any)}
+                          onChange={(e) => handleChange('esignProvider', e.target.value as PlatformSettings['esignProvider'])}
                           className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-900 text-xs font-medium focus:outline-none focus:border-blue-500"
                         >
                           <option value="Protean (NSDL)">Protean (Formerly NSDL e-Gov)</option>

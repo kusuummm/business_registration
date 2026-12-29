@@ -4,21 +4,18 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Header from '@/components/Header';
-import { 
-  Building2, 
-  Search, 
-  Check, 
-  Clock, 
-  ChevronRight, 
-  ArrowRight, 
-  ShieldCheck, 
-  Sparkles, 
-  Filter, 
+import {
+  Search,
+  Check,
+  Clock,
+  ChevronRight,
+  ArrowRight,
+  ShieldCheck,
+  Sparkles,
   SlidersHorizontal,
-  HelpCircle,
-  FileText
+  HelpCircle
 } from 'lucide-react';
-import { SERVICE_CATEGORIES, INITIAL_SERVICES, ServiceItem } from '@/data/servicesData';
+import { SERVICE_CATEGORIES, INITIAL_SERVICES } from '@/data/servicesData';
 
 export default function ServicesDirectoryPage() {
   const router = useRouter();
@@ -49,7 +46,7 @@ export default function ServicesDirectoryPage() {
 
   // Filter & Sort Logic
   const filteredServices = useMemo(() => {
-    let list = INITIAL_SERVICES.filter((srv) => {
+    const list = INITIAL_SERVICES.filter((srv) => {
       const query = searchQuery.toLowerCase().trim();
       const matchesSearch = 
         !query ||
@@ -176,7 +173,7 @@ export default function ServicesDirectoryPage() {
             </label>
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as any)}
+              onChange={(e) => setSortBy(e.target.value as 'recommended' | 'fee-asc' | 'fee-desc' | 'sla')}
               className="py-1.5 px-3 rounded-lg border border-slate-300 text-xs font-bold bg-white cursor-pointer outline-none focus:border-blue-500"
             >
               <option value="recommended">Recommended</option>

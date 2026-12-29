@@ -9,9 +9,12 @@ export default function StandaloneDowntimePage() {
   const [timestamp, setTimestamp] = useState<string>('');
 
   useEffect(() => {
-    const randomSuffix = Math.random().toString(36).substring(2, 8).toUpperCase();
-    setIncidentId(`BF-SYS-${randomSuffix}`);
-    setTimestamp(new Date().toUTCString());
+    const timer = window.setTimeout(() => {
+      const randomSuffix = Math.random().toString(36).substring(2, 8).toUpperCase();
+      setIncidentId(`BF-SYS-${randomSuffix}`);
+      setTimestamp(new Date().toUTCString());
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   return (

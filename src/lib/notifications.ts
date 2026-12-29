@@ -12,6 +12,23 @@ export interface NotificationRecipient {
   email: string;
 }
 
+export interface NotifiableOrder {
+  orderId?: string;
+  id?: string;
+  customerName?: string;
+  mobile?: string;
+  email?: string;
+  companyName?: string;
+  auth?: {
+    name?: string;
+    mobile?: string;
+    email?: string;
+  };
+  company?: {
+    primaryName?: string;
+  };
+}
+
 // ---------------------------------------------------------------------------
 // 1. WhatsApp Business Cloud API Dispatcher
 // ---------------------------------------------------------------------------
@@ -105,22 +122,22 @@ export async function sendTransactionalEmail({
   htmlContent: string;
 }): Promise<boolean> {
   const settings = getSettings();
-  console.log(`[TRANSACTIONAL EMAIL] To: ${to} | Subject: "${subject}" | From: ${settings.emailSenderAddress || 'filings@corporatefilings.in'}`);
+  console.log(`[TRANSACTIONAL EMAIL] To: ${to} | Subject: "${subject}" | Length: ${htmlContent.length} | From: ${settings.emailSenderAddress || 'filings@corporatefilings.in'}`);
   return true;
 }
 
 // ---------------------------------------------------------------------------
 // 4. Register Asynchronous Queue Handlers
 // ---------------------------------------------------------------------------
-registerJobHandler('SEND_WHATSAPP_TEMPLATE', async (payload) => {
+registerJobHandler<Parameters<typeof sendWhatsAppMessage>[0]>('SEND_WHATSAPP_TEMPLATE', async (payload) => {
   return sendWhatsAppMessage(payload);
 });
 
-registerJobHandler('SEND_DLT_SMS', async (payload) => {
+registerJobHandler<Parameters<typeof sendDltSms>[0]>('SEND_DLT_SMS', async (payload) => {
   return sendDltSms(payload);
 });
 
-registerJobHandler('SEND_TRANSACTIONAL_EMAIL', async (payload) => {
+registerJobHandler<Parameters<typeof sendTransactionalEmail>[0]>('SEND_TRANSACTIONAL_EMAIL', async (payload) => {
   return sendTransactionalEmail(payload);
 });
 
@@ -131,7 +148,7 @@ registerJobHandler('SEND_TRANSACTIONAL_EMAIL', async (payload) => {
 /**
  * Triggered immediately when a customer submits registration and completes checkout
  */
-export async function notifyOrderPlaced(order: any): Promise<void> {
+export async function notifyOrderPlaced(order: NotifiableOrder): Promise<void> {
   const customerName = order.auth?.name || order.customerName || 'Entrepreneur';
   const mobile = order.auth?.mobile || order.mobile || '';
   const email = order.auth?.email || order.email || '';
@@ -166,7 +183,7 @@ export async function notifyOrderPlaced(order: any): Promise<void> {
 /**
  * Triggered when Admin verifies and approves submitted documents
  */
-export async function notifyDocumentsApproved(order: any): Promise<void> {
+export async function notifyDocumentsApproved(order: NotifiableOrder): Promise<void> {
   const customerName = order.auth?.name || order.customerName || 'Entrepreneur';
   const mobile = order.auth?.mobile || order.mobile || '';
   const email = order.auth?.email || order.email || '';
@@ -199,7 +216,7 @@ export async function notifyDocumentsApproved(order: any): Promise<void> {
 /**
  * Triggered when Government Certificate of Incorporation (COI) is released
  */
-export async function notifyCertificateReleased(order: any, cin?: string): Promise<void> {
+export async function notifyCertificateReleased(order: NotifiableOrder, cin?: string): Promise<void> {
   const customerName = order.auth?.name || order.customerName || 'Founder';
   const mobile = order.auth?.mobile || order.mobile || '';
   const email = order.auth?.email || order.email || '';

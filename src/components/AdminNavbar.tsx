@@ -2,10 +2,11 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { 
-  ShieldCheck, 
-  Menu, 
-  RefreshCw, 
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import {
+  Menu,
+  RefreshCw,
   LogOut
 } from 'lucide-react';
 
@@ -24,6 +25,7 @@ export default function AdminNavbar({
   onSignOut,
   onToggleSidebar
 }: AdminNavbarProps) {
+  const router = useRouter();
   const handleToggle = () => {
     if (onToggleSidebar) {
       onToggleSidebar();
@@ -44,7 +46,7 @@ export default function AdminNavbar({
       localStorage.removeItem('app_admin_auth');
       sessionStorage.removeItem('app_admin_auth');
     } catch {}
-    window.location.href = '/login';
+    router.push('/login');
   };
 
   const segoeStyle = {
@@ -63,11 +65,12 @@ export default function AdminNavbar({
           aria-label="CorporateFilings Admin Console"
           className="flex items-center cursor-pointer group shrink-0 min-w-[100px] sm:min-w-[130px] h-8"
         >
-          <img
+          <Image
             src="/images/brand-logo-dark.svg"
             alt="CorporateFilings Admin"
             width={168}
             height={32}
+            unoptimized
             className="h-7 w-auto object-contain"
           />
         </Link>

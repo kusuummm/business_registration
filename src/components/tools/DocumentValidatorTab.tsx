@@ -1,21 +1,15 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { 
-  ShieldCheck, 
-  AlertTriangle, 
-  CheckCircle2, 
-  Calendar, 
-  FileText, 
-  Lock, 
-  Eye, 
-  EyeOff, 
-  Sparkles,
-  Info,
-  Check,
-  RefreshCw,
-  FileCheck2,
-  Clock
+import {
+  ShieldCheck,
+  AlertTriangle,
+  CheckCircle2,
+  Calendar,
+  Lock,
+  Eye,
+  EyeOff,
+  FileCheck2
 } from 'lucide-react';
 
 export default function DocumentValidatorTab() {
@@ -110,9 +104,6 @@ export default function DocumentValidatorTab() {
     // Token comparison
     const pTokens = p.split(/\s+/);
     const aTokens = a.split(/\s+/);
-
-    const pInitials = pTokens.map((t) => t[0]).join('');
-    const aInitials = aTokens.map((t) => t[0]).join('');
 
     const firstMatch = pTokens[0] === aTokens[0];
     const lastMatch = pTokens[pTokens.length - 1] === aTokens[aTokens.length - 1];

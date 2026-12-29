@@ -12,7 +12,7 @@ export type JobType =
   | 'DISBURSE_ESCROW_PAYOUT'
   | 'LOG_SECURITY_AUDIT';
 
-export interface QueueJob<T = any> {
+export interface QueueJob<T = unknown> {
   id: string;
   type: JobType;
   payload: T;
@@ -28,14 +28,14 @@ const localJobQueue: QueueJob[] = [];
 let isWorkerRunning = false;
 
 // Job processors registry
-type JobHandler = (payload: any) => Promise<boolean>;
+type JobHandler = (payload: unknown) => Promise<boolean>;
 const jobHandlers = new Map<JobType, JobHandler>();
 
-export function registerJobHandler(type: JobType, handler: JobHandler): void {
-  jobHandlers.set(type, handler);
+export function registerJobHandler<T = unknown>(type: JobType, handler: (payload: T) => Promise<boolean>): void {
+  jobHandlers.set(type, (payload) => handler(payload as T));
 }
 
-export async function dispatchJob<T = any>(type: JobType, payload: T): Promise<QueueJob<T>> {
+export async function dispatchJob<T = unknown>(type: JobType, payload: T): Promise<QueueJob<T>> {
   const job: QueueJob<T> = {
     id: `JOB-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
     type,
@@ -81,13 +81,13 @@ async function processQueue() {
             job.status = 'failed';
             job.error = 'Max retries exhausted';
           }
-        } catch (err: any) {
+        } catch (err: unknown) {
           if (job.attempts < job.maxRetries) {
             job.status = 'queued';
             localJobQueue.push(job);
           } else {
             job.status = 'failed';
-            job.error = err?.message || 'Execution error';
+            job.error = err instanceof Error ? err.message : 'Execution error';
           }
         }
       } else {

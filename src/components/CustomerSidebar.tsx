@@ -3,19 +3,18 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { 
-  Building2, 
-  FileText, 
-  Calendar, 
-  Receipt, 
-  MessageSquare, 
-  PhoneCall, 
-  Landmark, 
-  ShieldCheck, 
-  PanelLeftClose, 
-  PanelLeftOpen, 
-  Globe, 
-  Sparkles, 
+import {
+  Building2,
+  FileText,
+  Calendar,
+  Receipt,
+  MessageSquare,
+  PhoneCall,
+  Landmark,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Globe,
+  Sparkles,
   ExternalLink,
   EyeOff,
   Settings
@@ -39,12 +38,15 @@ export default function CustomerSidebar({
 
   // Load persisted collapse preference
   useEffect(() => {
-    try {
-      const savedCollapsed = localStorage.getItem('app_customer_sidebar_collapsed');
-      if (savedCollapsed === 'true') setIsCollapsed(true);
-      const savedHidden = localStorage.getItem('app_customer_sidebar_hidden');
-      if (savedHidden === 'true') setIsCompletelyHidden(true);
-    } catch {}
+    const timer = window.setTimeout(() => {
+      try {
+        const savedCollapsed = localStorage.getItem('app_customer_sidebar_collapsed');
+        if (savedCollapsed === 'true') setIsCollapsed(true);
+        const savedHidden = localStorage.getItem('app_customer_sidebar_hidden');
+        if (savedHidden === 'true') setIsCompletelyHidden(true);
+      } catch {}
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // Persist states non-blockingly
@@ -59,6 +61,10 @@ export default function CustomerSidebar({
       localStorage.setItem('app_customer_sidebar_hidden', String(isCompletelyHidden));
     } catch {}
   }, [isCompletelyHidden]);
+
+  const toggleSidebar = () => {
+    setIsCollapsed(prev => !prev);
+  };
 
   // Keyboard shortcut listener: Ctrl+B or Cmd+B to toggle sidebar instantly
   // Also listens to 'bf_toggle_customer_sidebar' event triggered by Top Navbar hamburger
@@ -85,10 +91,6 @@ export default function CustomerSidebar({
       window.removeEventListener('bf_toggle_customer_sidebar', handleExternalToggle);
     };
   }, [isCollapsed, isCompletelyHidden]);
-
-  const toggleSidebar = () => {
-    setIsCollapsed(prev => !prev);
-  };
 
   const handleHideCompletely = () => {
     setIsCompletelyHidden(true);

@@ -1,24 +1,19 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { 
-  Menu, 
-  RefreshCw, 
-  Plus, 
-  PhoneCall, 
-  ShieldCheck, 
-  Globe, 
-  Bell, 
+import Image from 'next/image';
+import {
+  Menu,
+  RefreshCw,
+  Plus,
+  PhoneCall,
+  ShieldCheck,
   Settings,
   Mail,
-  Key,
   Copy,
   Check,
-  ExternalLink,
-  Lock,
-  X,
-  AlertCircle
+  ExternalLink
 } from 'lucide-react';
 
 interface CustomerNavbarProps {
@@ -35,13 +30,23 @@ export default function CustomerNavbar({
   const [userName, setUserName] = useState('Client User');
   const [userEmail, setUserEmail] = useState('');
   const [initials, setInitials] = useState('CU');
-  const [emails, setEmails] = useState<any[]>([]);
+  interface CustomerEmailItem {
+    id: string;
+    from: string;
+    to: string;
+    subject: string;
+    sentAt: string;
+    read?: boolean;
+    plainPassword?: string;
+    bodySnippet?: string;
+  }
+  const [emails, setEmails] = useState<CustomerEmailItem[]>([]);
   const [isInboxOpen, setIsInboxOpen] = useState(false);
   const [copiedPassId, setCopiedPassId] = useState<string | null>(null);
-  const [selectedEmailModal, setSelectedEmailModal] = useState<any | null>(null);
+  const [selectedEmailModal, setSelectedEmailModal] = useState<CustomerEmailItem | null>(null);
   const inboxRef = useRef<HTMLDivElement>(null);
 
-  const fetchEmails = (targetEmail?: string) => {
+  const fetchEmails = useCallback((targetEmail?: string) => {
     const emailToUse = targetEmail || userEmail || 'client@example.com';
     fetch(`/api/customer/emails?email=${encodeURIComponent(emailToUse)}`)
       .then((res) => res.json())
@@ -51,9 +56,9 @@ export default function CustomerNavbar({
         }
       })
       .catch((err) => console.log('Emails error:', err));
-  };
+  }, [userEmail]);
 
-  const updateProfileFromStorage = () => {
+  const updateProfileFromStorage = useCallback(() => {
     try {
       const stored = localStorage.getItem('app_customer_user') || localStorage.getItem('app_customer_user');
       if (stored) {
@@ -77,10 +82,12 @@ export default function CustomerNavbar({
         fetchEmails();
       }
     } catch {}
-  };
+  }, [fetchEmails]);
 
   useEffect(() => {
-    updateProfileFromStorage();
+    const initTimer = window.setTimeout(() => {
+      updateProfileFromStorage();
+    }, 0);
     const handleUpdate = () => updateProfileFromStorage();
     window.addEventListener('bf_customer_user_updated', handleUpdate);
 
@@ -90,10 +97,11 @@ export default function CustomerNavbar({
     }, 4000);
 
     return () => {
+      window.clearTimeout(initTimer);
       window.removeEventListener('bf_customer_user_updated', handleUpdate);
       clearInterval(timer);
     };
-  }, [userEmail]);
+  }, [fetchEmails, updateProfileFromStorage]);
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -138,11 +146,12 @@ export default function CustomerNavbar({
             className="flex items-center group min-w-[100px] sm:min-w-[130px] h-8"
             aria-label="CorporateFilings Client Portal"
           >
-            <img
+            <Image
               src="/images/brand-logo-dark.svg"
               alt="CorporateFilings Client Portal"
               width={168}
               height={32}
+              unoptimized
               className="h-7 w-auto object-contain"
             />
           </Link>
@@ -262,7 +271,7 @@ export default function CustomerNavbar({
                             </div>
                             <button
                               type="button"
-                              onClick={() => handleCopyPassword(m.plainPassword, m.id)}
+                              onClick={() => handleCopyPassword(m.plainPassword || '', m.id)}
                               className="px-2 py-1 bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-800 rounded text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"
                             >
                               {copiedPassId === m.id ? (
@@ -413,7 +422,7 @@ export default function CustomerNavbar({
                 {selectedEmailModal.plainPassword && (
                   <button
                     type="button"
-                    onClick={() => handleCopyPassword(selectedEmailModal.plainPassword, 'modal')}
+                    onClick={() => handleCopyPassword(selectedEmailModal.plainPassword || '', 'modal')}
                     className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                   >
                     {copiedPassId === 'modal' ? (

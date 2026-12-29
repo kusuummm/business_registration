@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { AlertTriangle, RefreshCw, Home, PhoneCall, Mail, ShieldCheck, Clock } from 'lucide-react';
 import './globals.css';
 
@@ -14,11 +15,13 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
   const [timestamp, setTimestamp] = useState<string>('');
 
   useEffect(() => {
-    const randomSuffix = Math.random().toString(36).substring(2, 8).toUpperCase();
-    setIncidentId(`BF-SYS-${randomSuffix}`);
-    setTimestamp(new Date().toUTCString());
-
     console.error('System safeguard captured an unexpected error.');
+    const timer = window.setTimeout(() => {
+      const randomSuffix = Math.random().toString(36).substring(2, 8).toUpperCase();
+      setIncidentId(`BF-SYS-${randomSuffix}`);
+      setTimestamp(new Date().toUTCString());
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [error]);
 
   return (
@@ -92,13 +95,13 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
                 <span>Try Again / Refresh</span>
               </button>
 
-              <a
+              <Link
                 href="/"
                 className="flex-1 py-2.5 px-4 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <Home className="w-3.5 h-3.5 text-slate-600" />
                 <span>Return to Home</span>
-              </a>
+              </Link>
             </div>
 
             <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500 font-mono">

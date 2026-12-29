@@ -3,42 +3,27 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import PartnerNavbar from '@/components/PartnerNavbar';
-import PartnerSidebar, { PartnerTab } from '@/components/PartnerSidebar';
-import { 
-  Briefcase, 
-  Award, 
-  CheckCircle2, 
-  Clock, 
-  FileText, 
-  Download, 
-  Lock, 
-  ShieldCheck, 
-  Wallet, 
-  Share2, 
-  Copy, 
-  ExternalLink,
+import PartnerSidebar from '@/components/PartnerSidebar';
+import {
+  Briefcase,
+  CheckCircle2,
+  Clock,
+  FileText,
+  Download,
+  Lock,
+  ShieldCheck,
+  Wallet,
+  Copy,
   MessageSquare,
   AlertCircle,
-  TrendingUp,
-  Building2,
   RefreshCw,
   Calendar,
   Key,
-  Check,
   Search,
-  Filter,
-  ArrowUpRight,
   Eye,
   Send,
   Sparkles,
-  ChevronRight,
-  Info,
-  Users,
-  Printer,
   X,
-  MapPin,
-  User,
-  Phone,
   LayoutGrid,
   List
 } from 'lucide-react';
@@ -198,7 +183,29 @@ export default function PartnerPortalPage() {
       .then((res) => res.json())
       .then((json) => {
         if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-          const mapped: PartnerOrder[] = json.data.map((o: any, idx: number) => ({
+          interface ApiOrderItem {
+            orderId?: string;
+            id?: string;
+            auth?: { name?: string; mobile?: string; email?: string };
+            customerName?: string;
+            customerMobile?: string;
+            customerEmail?: string;
+            company?: {
+              primaryName?: string;
+              entityType?: string;
+              stateCode?: string;
+              authorizedCapital?: number;
+              directors?: Array<{ fullName?: string; name?: string }>;
+            };
+            companyName?: string;
+            state?: string;
+            pricing?: { baseFee?: number };
+            status?: string;
+            directors?: Array<{ fullName?: string; name?: string }>;
+            adminApproved?: boolean;
+            certificateUploaded?: boolean;
+          }
+          const mapped: PartnerOrder[] = json.data.map((o: ApiOrderItem, idx: number) => ({
             id: o.orderId || o.id || `ORD-2026-${9100 + idx}`,
             customerName: o.auth?.name || o.customerName || 'Founder',
             customerMobile: o.auth?.mobile || o.customerMobile || '+91 98765 43210',
@@ -217,9 +224,9 @@ export default function PartnerPortalPage() {
             deadline: 'Within 48 Hours',
             isAccepted: Boolean(o.adminApproved || o.status !== 'Pending Admin Verification'),
             directors: Array.isArray(o.directors) 
-              ? o.directors.map((d: any) => d.fullName || d.name || 'Director')
+              ? o.directors.map((d) => d.fullName || d.name || 'Director')
               : Array.isArray(o.company?.directors) 
-              ? o.company.directors.map((d: any) => d.fullName || d.name || 'Director') 
+              ? o.company.directors.map((d) => d.fullName || d.name || 'Director') 
               : ['Director 1', 'Director 2'],
             authorizedCapital: o.company?.authorizedCapital ? `₹${Number(o.company.authorizedCapital).toLocaleString('en-IN')}` : '₹10,00,000',
             cinStatus: o.certificateUploaded ? 'COI Released' : 'SPICe+ In Progress',

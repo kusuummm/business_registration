@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { 
   ShieldCheck, 
@@ -187,11 +188,12 @@ export default function LoginPage() {
       {/* Corporate Deep Navy Top Header Bar (Height: 44px, Matches Website Theme) */}
       <header className="h-11 px-4 sm:px-6 md:px-8 bg-[#0F2744] border-b border-blue-900/60 text-white flex items-center justify-between relative z-10 shrink-0 shadow-sm">
         <Link href="/" className="flex items-center cursor-pointer group min-w-[100px] h-7" aria-label="CorporateFilings Home">
-          <img
+          <Image
             src="/images/brand-logo-light.svg"
             alt="CorporateFilings"
             width={150}
             height={28}
+            unoptimized
             className="h-7 w-auto object-contain"
           />
         </Link>

@@ -1,30 +1,40 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
 import AdminNavbar from '@/components/AdminNavbar';
 import AdminSidebar from '@/components/AdminSidebar';
-import { 
-  Receipt, 
-  ArrowLeft, 
-  ShieldCheck, 
-  CheckCircle2, 
-  DollarSign, 
-  AlertTriangle, 
-  Building2, 
-  Clock, 
-  ArrowRight,
+import {
+  Receipt,
+  CheckCircle2,
   Send,
-  RefreshCw,
   Landmark,
   CheckCircle
 } from 'lucide-react';
 
+interface AdminPayoutRecord {
+  id: string;
+  partnerName?: string;
+  partnerId?: string;
+  orderId?: string;
+  companyName?: string;
+  amount: number;
+  status: string;
+  createdAt?: string;
+  paidAt?: string;
+  lastProcessed?: string;
+  utr?: string;
+  pan?: string;
+  bankAccount?: string;
+  ifsc?: string;
+  tdsAmount?: number;
+  netAmount?: number;
+}
+
 export default function AdminPayoutsPage() {
-  const [payouts, setPayouts] = useState<any[]>([]);
+  const [payouts, setPayouts] = useState<AdminPayoutRecord[]>([]);
   const [isDisbursingAll, setIsDisbursingAll] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  const [, setIsLoading] = useState(false);
 
   const fetchPayouts = () => {
     setIsLoading(true);
@@ -40,7 +50,10 @@ export default function AdminPayoutsPage() {
   };
 
   useEffect(() => {
-    fetchPayouts();
+    const timer = window.setTimeout(() => {
+      fetchPayouts();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const handleProcessSinglePayout = async (payoutId: string) => {

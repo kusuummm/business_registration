@@ -2,19 +2,16 @@
 
 import React, { useState } from 'react';
 import Header from '@/components/Header';
-import { 
-  FileText, 
-  Sparkles, 
-  Copy, 
-  Check, 
-  Printer, 
-  Download, 
-  Scale, 
-  Building2, 
-  Users, 
-  ShieldCheck, 
-  ArrowRight,
-  Info,
+import {
+  FileText,
+  Sparkles,
+  Copy,
+  Check,
+  Printer,
+  Scale,
+  Building2,
+  Users,
+  ShieldCheck,
   CheckCircle2
 } from 'lucide-react';
 

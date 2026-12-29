@@ -3,21 +3,82 @@
 import React, { useState, useMemo } from 'react';
 import CustomerNavbar from '@/components/CustomerNavbar';
 import CustomerSidebar from '@/components/CustomerSidebar';
-import { 
-  Calendar, 
-  Bell, 
-  AlertTriangle, 
-  CheckCircle2, 
-  Clock, 
-  Download, 
-  ShieldCheck, 
-  Sparkles, 
-  Share2, 
+import {
+  Calendar,
+  Bell,
+  CheckCircle2,
   ArrowRight,
-  TrendingUp,
-  FileCheck2,
   Check
 } from 'lucide-react';
+
+const COMPLIANCE_ITEMS = [
+  {
+    id: 'dir3-kyc',
+    name: 'Director DIR-3 KYC Verification',
+    due: '30 September 2027',
+    dueIso: '2027-09-30',
+    penalty: '₹5,000 late fee per director & DIN deactivation',
+    status: 'Upcoming',
+    authority: 'Ministry of Corporate Affairs (MCA)',
+    riskLevel: 'High',
+    desc: 'Annual identity verification for all DIN holders via web OTP authentication.'
+  },
+  {
+    id: 'aoc4-filing',
+    name: 'Form AOC-4 Financial Statements Filing',
+    due: '30 October 2027',
+    dueIso: '2027-10-30',
+    penalty: '₹100/day ongoing statutory penalty under Sec 137',
+    status: 'Scheduled',
+    authority: 'Registrar of Companies (ROC)',
+    riskLevel: 'Medium',
+    desc: 'Balance sheet, profit & loss statement, auditor report, and board report submission.'
+  },
+  {
+    id: 'mgt7-filing',
+    name: 'Form MGT-7 Annual Return Submission',
+    due: '29 November 2027',
+    dueIso: '2027-11-29',
+    penalty: '₹100/day ongoing statutory penalty under Sec 92',
+    status: 'Scheduled',
+    authority: 'Registrar of Companies (ROC)',
+    riskLevel: 'Medium',
+    desc: 'Annual return covering shareholding structure, indebtedness, and director meetings.'
+  },
+  {
+    id: 'gstr3b-monthly',
+    name: 'Monthly GSTR-3B Return Filing',
+    due: '20th of Every Month',
+    dueIso: '2026-11-20',
+    penalty: '₹50/day late fee + 18% annual interest',
+    status: 'Active',
+    authority: 'GST Council / CBIC',
+    riskLevel: 'High',
+    desc: 'Summary return of outward and inward supplies along with payment of tax liability.'
+  },
+  {
+    id: 'adt1-auditor',
+    name: 'Form ADT-1 Statutory Auditor Appointment',
+    due: 'Within 15 days of First AGM',
+    dueIso: '2027-09-15',
+    penalty: 'Default in ROC filing under Section 139',
+    status: 'Scheduled',
+    authority: 'Registrar of Companies (ROC)',
+    riskLevel: 'Low',
+    desc: 'Intimation of statutory auditor appointment for a 5-year block tenure.'
+  },
+  {
+    id: 'itr6-corporate',
+    name: 'Income Tax Return (ITR-6) Corporate Filing',
+    due: '31 October 2027',
+    dueIso: '2027-10-31',
+    penalty: 'Interest u/s 234A/B/C + ₹50,000 penalty',
+    status: 'Scheduled',
+    authority: 'Income Tax Department (CBDT)',
+    riskLevel: 'Medium',
+    desc: 'Corporate tax computation and e-filing of audited books of accounts.'
+  }
+];
 
 export default function CustomerCompliancePage() {
   const [statusNotice, setStatusNotice] = useState('');
@@ -28,79 +89,12 @@ export default function CustomerCompliancePage() {
     fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
   };
 
-  const complianceItems = [
-    { 
-      id: 'dir3-kyc',
-      name: 'Director DIR-3 KYC Verification', 
-      due: '30 September 2027', 
-      dueIso: '2027-09-30',
-      penalty: '₹5,000 late fee per director & DIN deactivation', 
-      status: 'Upcoming',
-      authority: 'Ministry of Corporate Affairs (MCA)',
-      riskLevel: 'High',
-      desc: 'Annual identity verification for all DIN holders via web OTP authentication.'
-    },
-    { 
-      id: 'aoc4-filing',
-      name: 'Form AOC-4 Financial Statements Filing', 
-      due: '30 October 2027', 
-      dueIso: '2027-10-30',
-      penalty: '₹100/day ongoing statutory penalty under Sec 137', 
-      status: 'Scheduled',
-      authority: 'Registrar of Companies (ROC)',
-      riskLevel: 'Medium',
-      desc: 'Balance sheet, profit & loss statement, auditor report, and board report submission.'
-    },
-    { 
-      id: 'mgt7-filing',
-      name: 'Form MGT-7 Annual Return Submission', 
-      due: '29 November 2027', 
-      dueIso: '2027-11-29',
-      penalty: '₹100/day ongoing statutory penalty under Sec 92', 
-      status: 'Scheduled',
-      authority: 'Registrar of Companies (ROC)',
-      riskLevel: 'Medium',
-      desc: 'Annual return covering shareholding structure, indebtedness, and director meetings.'
-    },
-    { 
-      id: 'gstr3b-monthly',
-      name: 'Monthly GSTR-3B Return Filing', 
-      due: '20th of Every Month', 
-      dueIso: '2026-11-20',
-      penalty: '₹50/day late fee + 18% annual interest', 
-      status: 'Active',
-      authority: 'GST Council / CBIC',
-      riskLevel: 'High',
-      desc: 'Summary return of outward and inward supplies along with payment of tax liability.'
-    },
-    {
-      id: 'adt1-auditor',
-      name: 'Form ADT-1 Statutory Auditor Appointment',
-      due: 'Within 15 days of First AGM',
-      dueIso: '2027-09-15',
-      penalty: 'Default in ROC filing under Section 139',
-      status: 'Scheduled',
-      authority: 'Registrar of Companies (ROC)',
-      riskLevel: 'Low',
-      desc: 'Intimation of statutory auditor appointment for a 5-year block tenure.'
-    },
-    {
-      id: 'itr6-corporate',
-      name: 'Income Tax Return (ITR-6) Corporate Filing',
-      due: '31 October 2027',
-      dueIso: '2027-10-31',
-      penalty: 'Interest u/s 234A/B/C + ₹50,000 penalty',
-      status: 'Scheduled',
-      authority: 'Income Tax Department (CBDT)',
-      riskLevel: 'Medium',
-      desc: 'Corporate tax computation and e-filing of audited books of accounts.'
-    }
-  ];
+  const complianceItems = COMPLIANCE_ITEMS;
 
   // Filter compliance items
   const filteredItems = useMemo(() => {
-    if (selectedAuthority === 'All') return complianceItems;
-    return complianceItems.filter((i) => i.authority.includes(selectedAuthority));
+    if (selectedAuthority === 'All') return COMPLIANCE_ITEMS;
+    return COMPLIANCE_ITEMS.filter((i) => i.authority.includes(selectedAuthority));
   }, [selectedAuthority]);
 
   // One-Click .ICS Calendar Export

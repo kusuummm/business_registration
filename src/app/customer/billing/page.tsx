@@ -4,11 +4,9 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import CustomerNavbar from '@/components/CustomerNavbar';
 import CustomerSidebar from '@/components/CustomerSidebar';
-import { 
-  Receipt, 
-  Download, 
-  CreditCard, 
-  ShieldCheck, 
+import {
+  Receipt,
+  Download,
   CheckCircle2,
   Plus,
   Clock
@@ -36,10 +34,22 @@ export default function CustomerBillingPage() {
       .then((json) => {
         if (json.success && Array.isArray(json.data) && json.data.length > 0) {
           const invList: BillingInvoice[] = [];
-          json.data.forEach((ord: any) => {
+          interface BillingOrderItem {
+            orderId?: string;
+            id?: string;
+            paymentStatus?: string;
+            paymentMethod?: string;
+            status?: string;
+            createdAt?: string;
+            companyName?: string;
+            totalAmount?: number;
+            company?: { primaryName?: string; entityType?: string };
+            pricing?: { totalAmount?: number; grandTotal?: number };
+          }
+          json.data.forEach((ord: BillingOrderItem) => {
             const isPaid = ord.paymentStatus === 'success' || (ord.status && !ord.status.toLowerCase().includes('pending payment'));
             if (isPaid) {
-              const orderId = ord.orderId || ord.id;
+              const orderId = ord.orderId || ord.id || '';
               const dateStr = ord.createdAt 
                 ? new Date(ord.createdAt).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' })
                 : new Date().toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
